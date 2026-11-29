@@ -119,6 +119,12 @@
     due.innerHTML = 'পাঠাতে হবে: <b>৳' + bn(price()) + '</b>';
     guideAmount.textContent = '৳' + bn(price());
     document.querySelectorAll('.qrAmount').forEach(function (el) { el.textContent = '৳' + bn(price()); });
+    // Apps are unlocked by email login, so ask for the buyer's email only when an app is chosen
+    var needsEmail = !!bookSel.options[bookSel.selectedIndex].dataset.needsEmail;
+    var emailField = document.getElementById('emailField');
+    var emailInput = document.getElementById('p-email');
+    emailField.hidden = !needsEmail;
+    emailInput.required = needsEmail;
   }
   bookSel.addEventListener('change', syncPrice);
   document.querySelectorAll('[data-book]').forEach(function (a) {
@@ -184,7 +190,8 @@
       'মাধ্যম: ' + d.get('method') + ' (Send Money to ' + PAY_NUMBER + ')\n' +
       'টাকা: ৳' + price() + '\n' +
       'TrxID: ' + String(d.get('trx')).trim().toUpperCase() + '\n' +
-      'নাম: ' + d.get('name');
+      'নাম: ' + d.get('name') +
+      (d.get('email') && !document.getElementById('emailField').hidden ? '\nঅ্যাপে লগইনের ইমেইল: ' + String(d.get('email')).trim() : '');
     var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
     document.getElementById('payWa').href = url;
     payPreview.value = msg;

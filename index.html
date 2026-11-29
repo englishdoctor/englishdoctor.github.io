@@ -157,7 +157,7 @@
           <ul class="chips" aria-label="বিষয়"><li>Be Verb</li><li>Have Verb</li><li>Action Verb</li><li>Tense</li><li>Modals</li><li>Passive</li><li>Causative</li><li>Comparison</li><li>Preposition</li><li>Job Interview</li><li>Presentation</li></ul>
           <p class="shop__price"><b>৳৩০০</b><span>ই-বুক</span></p>
           <a class="btn btn--yellow btn--block" href="#pay" data-book="password">Buy E-book</a>
-          <a class="btn btn--outline btn--block shop__app" href="password-to-english/" target="_blank" rel="noopener">📱 ফ্রি অ্যাপে অনুশীলন করুন</a>
+          <a class="btn btn--outline btn--block shop__app" href="#pay" data-book="ptapp">📱 অ্যাপ কিনুন — ৳৩০০</a>
           <div class="shop__contact">
             <a href="https://www.facebook.com/share/1CMyw5BAVg/?mibextid=wwXIfr" target="_blank" rel="noopener" class="shop__fb"><span aria-hidden="true">f</span>Facebook Page</a>
             <a href="tel:+8801682888114" class="shop__phone"><span aria-hidden="true">📞</span>+880 1682-888114</a>
@@ -186,18 +186,19 @@
       <div class="pay__head">
         <p class="shop__kicker">পেমেন্ট · বিকাশ / নগদ</p>
         <h3>৩ ধাপে ই-বুক কিনুন</h3>
-        <p class="shop__tag">বই বাছুন, এক চাপে টাকা পাঠান, তারপর শুধু TrxID দিন। যাচাইয়ের পর ই-বুক আপনার WhatsApp-এ চলে যাবে।</p>
+        <p class="shop__tag">বই বা অ্যাপ বাছুন, এক চাপে টাকা পাঠান, তারপর TrxID দিন। যাচাইয়ের পর ই-বুক আপনার WhatsApp-এ চলে যাবে; অ্যাপ কিনলে আপনার ইমেইল দিয়ে লগইন চালু করে দেওয়া হবে।</p>
       </div>
 
       <section class="paystep">
-        <h4 class="paystep__title"><span>১</span>বই বাছুন</h4>
+        <h4 class="paystep__title"><span>১</span>বই বা অ্যাপ বাছুন</h4>
         <label for="p-book" class="sr-only">কী কিনবেন?</label>
         <select id="p-book" name="book" class="paystep__select">
           <option value="nutbolt" data-price="100">স্পোকেন ইংলিশের নাট বল্টু (ই-বুক) — ৳১০০</option>
           <option value="gosthi" data-price="200">স্পোকেন ইংলিশের গোষ্ঠী উদ্ধার (ই-বুক) — ৳২০০</option>
           <option value="vocab" data-price="300">VOCABSOLUTION (ই-বুক) — ৳৩০০</option>
           <option value="password" data-price="300">Password to English (ই-বুক) — ৳৩০০</option>
-          <option value="app" data-price="300">Vocabsolution অ্যান্ড্রয়েড অ্যাপ — ৳৩০০</option>
+          <option value="ptapp" data-price="300" data-needs-email="1">Password to English অ্যাপ (২৪ ক্লাস, অনুশীলন ও কুইজ) — ৳৩০০</option>
+          <option value="app" data-price="300" data-needs-email="1">Vocabsolution অ্যান্ড্রয়েড অ্যাপ — ৳৩০০</option>
           <option value="bundle" data-price="500">৩টি ই-বুকের প্যাকেজ — ৳৫০০ (৳৬০০-এর বদলে)</option>
         </select>
         <p class="pay__due" id="payDue">পাঠাতে হবে: <b>৳১০০</b></p>
@@ -260,6 +261,10 @@
               <option value="নগদ (নম্বরে)">নগদ — নম্বরে Send Money</option>
               <option value="Bangla QR (বিকাশ/ব্যাংক অ্যাপ)">QR স্ক্যান করে (বিকাশ বা ব্যাংক অ্যাপ)</option>
             </select>
+          </label>
+          <label for="p-email" id="emailField" hidden>অ্যাপে লগইনের ইমেইল
+            <input id="p-email" name="email" type="email" placeholder="you@gmail.com" autocomplete="email" spellcheck="false">
+            <small class="form__note" style="text-align:left">এই ইমেইল দিয়েই অ্যাপে লগইন করবেন। পেমেন্ট যাচাইয়ের পর এই ইমেইলে অ্যাপের লিংক পাঠানো হবে।</small>
           </label>
           <button class="btn btn--yellow btn--block" type="submit">কনফার্মেশন বার্তা তৈরি করুন</button>
           <div class="form__result" id="payResult" hidden>
