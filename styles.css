@@ -490,3 +490,6 @@ a.wallet.is-picked{box-shadow:0 0 0 4px var(--w)}
 .app .phone__screen--cover{min-height:0}
 .phone__screen--cover img{display:block;width:100%;height:auto}
 .app .phone__screen--cover{aspect-ratio:9/18;max-width:100%;display:flex;align-items:center;background:linear-gradient(180deg,#3a2a8c 0%,#2b1f6b 55%,#1b1650 100%)}
+
+/* keep linked sections (e.g. #pay) clear of the sticky header */
+#pay{scroll-margin-top:84px}

@@ -130,6 +130,16 @@
   document.querySelectorAll('[data-book]').forEach(function (a) {
     a.addEventListener('click', function () { bookSel.value = a.dataset.book; syncPrice(); });
   });
+  // Pre-select a product from the link, e.g. ?book=ptapp#pay from the Password to English app
+  var wanted = (new URLSearchParams(location.search).get('book') || '').replace(/[^a-z0-9_-]/gi, '');
+  if (wanted && bookSel.querySelector('option[value="' + wanted + '"]')) { bookSel.value = wanted; syncPrice(); }
+  // Land on a linked section (e.g. #pay) after images load, so the page doesn't stop short
+  if (location.hash.length > 1) {
+    window.addEventListener('load', function () {
+      var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target) target.scrollIntoView({ behavior: 'auto', block: 'start' });
+    });
+  }
 
   // Resolves true only when the number really reached the clipboard
   function copyNumber() {
