@@ -3,7 +3,7 @@
 Live: **https://englishdoctor.github.io**
 
 IELTS, PTE and Spoken English courses, e-books (Nut Bolt, Goshthi Uddhar, VOCABSOLUTION,
-Password to English), the Vocabsolution Android app, and bKash / Nagad / Bangla QR payment.
+Password to English), the Vocabsolution app (Android, iPhone and computer), and bKash / Nagad / Bangla QR payment.
 
 Plain HTML, CSS and JS — no build step. GitHub Pages serves this repository's `main` branch
 as it is, so any change pushed here goes live in a minute or two.
