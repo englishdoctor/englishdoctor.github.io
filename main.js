@@ -133,6 +133,9 @@
   // Pre-select a product from the link, e.g. ?book=ptapp#pay from the Password to English app
   var wanted = (new URLSearchParams(location.search).get('book') || '').replace(/[^a-z0-9_-]/gi, '');
   if (wanted && bookSel.querySelector('option[value="' + wanted + '"]')) { bookSel.value = wanted; syncPrice(); }
+  // The apps send the buyer's login Gmail (?email=…), so the confirmation names the right account
+  var wantedEmail = (new URLSearchParams(location.search).get('email') || '').trim();
+  if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(wantedEmail)) document.getElementById('p-email').value = wantedEmail.toLowerCase();
   // Land on a linked section (e.g. #pay) after images load, so the page doesn't stop short
   if (location.hash.length > 1) {
     window.addEventListener('load', function () {
