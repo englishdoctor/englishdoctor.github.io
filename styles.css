@@ -497,5 +497,5 @@ a.wallet.is-picked{box-shadow:0 0 0 4px var(--w)}
 .app__free{flex-basis:100%;margin:-6px 0 0;font-size:.92rem;color:#dbe6ff}
 @media (max-width:820px){.app__free{text-align:center}}
 /* Nut Bolt app card: the screen around the cover takes the cover's own navy, so it blends in */
-.app .phone__screen--navy{background:linear-gradient(180deg,#061a4d 0%,#071d55 50%,#08225f 100%)}
-.app .phone__screen--vocab{background:linear-gradient(180deg,#092150 0%,#071d47 50%,#05183a 100%)}
+.app .phone__screen--navy{background:linear-gradient(180deg,#24459e 0%,#183784 55%,#0d2766 100%)}
+.app .phone__screen--vocab{background:linear-gradient(180deg,#24427a 0%,#183160 55%,#0c2148 100%)}
