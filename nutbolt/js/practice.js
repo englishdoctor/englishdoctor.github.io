@@ -1,7 +1,7 @@
 // অনুশীলন: daily review (spaced flashcards), speed round, listening, sentence building, mega revision.
 import { registerRoutes, on, ls, render, toast, update, activity, grade, dueKeys, BOX_NAMES, speak, listen, canListen, matchScore,
   stopListening, P, esc, hl, plain, bn, shuffle, pick, icon } from './core.js';
-import { D, openPhrases, phrase, isUnlocked, canOpen } from './data.js';
+import { D, FREE_COUNT_BN, openPhrases, phrase, isUnlocked, canOpen } from './data.js';
 import { screen, btn, pbar, speakBtn, emptyState } from './ui.js';
 import { unlockBanner } from './lock.js';
 
@@ -15,7 +15,7 @@ function hub() {
   const card = (href, e, t, d, extra = '', locked = false) => `<a class="card pr-card ${locked ? 'locked' : ''}" href="${href}">
     <span class="pr-e">${e}</span><div class="grow"><b>${t}</b><p class="small muted">${d}</p>${extra}</div>${locked ? `<span class="lock-i">${icon('lock')}</span>` : icon('next')}</a>`;
   const body = `<div class="card pr-hero"><p class="title">প্রতিদিন ১০ মিনিট, ফ্রেজ জমবে আর মুখে আসবে</p>
-      <p class="small">অনুশীলনের জন্য খোলা আছে <b>${bn(open)}</b>টি ফ্রেজ${isUnlocked() ? '' : ' (ফ্রি ৫টি পাঠ)'}।</p></div>
+      <p class="small">অনুশীলনের জন্য খোলা আছে <b>${bn(open)}</b>টি ফ্রেজ${isUnlocked() ? '' : ` (ফ্রি ${FREE_COUNT_BN}টি পাঠ)`}।</p></div>
     ${card('#/p/review', '🔁', 'আজকের রিভিশন', due ? `${bn(due)}টি ফ্রেজ আজ ঝালাই করার সময় হয়েছে` : 'আজ কোনো রিভিশন বাকি নেই। পাঠ শেষ করলে ফ্রেজ যোগ হবে।',
       due ? `<span class="pill-y">${bn(due)} বাকি</span>` : '')}
     ${card('#/p/speed', '⚡', 'দ্রুত রাউন্ড · ৬০ সেকেন্ড', 'বাংলা দেখে যত দ্রুত পারেন সঠিক ইংরেজি বাছুন', P.speedBest ? `<span class="small">সেরা: ${bn(P.speedBest)}</span>` : '')}

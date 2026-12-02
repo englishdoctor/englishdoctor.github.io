@@ -1,7 +1,7 @@
 // Welcome, home, chapters, a chapter, search, and the "আমি" (profile, account, settings) screen.
 import { registerRoutes, on, onInput, ls, render, toast, update, P, today, todayDone, currentStreak, lessonState, dueKeys,
   updateSettings, resetAll, canInstall, install, isStandalone, isIos, canListen, canSpeak, esc, hl, bn, icon, plain } from './core.js';
-import { D, FREE_LESSONS, isFree, canOpen, isUnlocked, openPhrases, phrase, CH_ICON, CH_COLOR, SALES, LINKS, TOTAL } from './data.js';
+import { D, FREE_LESSONS, FREE_COUNT_BN, isFree, canOpen, isUnlocked, openPhrases, phrase, CH_ICON, CH_COLOR, SALES, LINKS, TOTAL } from './data.js';
 import { screen, section, muted, btn, pbar, ring, stars, phraseRow, speakBtn, emptyState } from './ui.js';
 import { unlockBanner, unlockButton, googleBtn, buySteps } from './lock.js';
 import { CLOUD } from './cloud.js';
@@ -32,7 +32,7 @@ function welcome() {
       </div>
       <label class="field"><span>আপনার নাম (ঐচ্ছিক)</span><input data-input="w-name" value="${esc(w.name)}" placeholder="যেমন: রাফি" autocomplete="given-name"></label>
       <button class="btn wide big" data-act="w-start">চলুন শুরু করি →</button>
-      <p class="muted small center">লেখক: শাহজালাল সালতানাত (ইংলিশ ডক্টর) · ৫টি পাঠ সম্পূর্ণ ফ্রি</p>
+      <p class="muted small center">লেখক: শাহজালাল সালতানাত (ইংলিশ ডক্টর) · ${FREE_COUNT_BN}টি পাঠ সম্পূর্ণ ফ্রি</p>
     </div></div>`;
 }
 onInput('w-name', (v) => { ls('welcome', () => ({})).name = v; });
@@ -58,7 +58,7 @@ function home() {
         <p class="title">${esc(nx.topic)}</p><p class="small muted">${esc(D.chapter[nx.ch].bn)}</p></div>
       <span class="go">${icon('play')}</span></a>`
     : isUnlocked() ? `<div class="card center"><p class="title">🏆 অভিনন্দন! ৭৮টি পাঠই শেষ।</p><p class="muted small">এখন অনুশীলন ট্যাবে মেগা রিভিশন দিন।</p></div>`
-      : `<div class="card center"><p class="title">🎉 ফ্রি ৫টি পাঠ শেষ!</p><p class="muted small">বাকি ৭৩টি পাঠ খুলতে পুরো অ্যাপ নিন।</p>${unlockButton()}</div>`;
+      : `<div class="card center"><p class="title">🎉 ফ্রি ${FREE_COUNT_BN}টি পাঠ শেষ!</p><p class="muted small">বাকি ${bn(78 - FREE_LESSONS.length)}টি পাঠ খুলতে পুরো অ্যাপ নিন।</p>${unlockButton()}</div>`;
   return `<header class="home-hero">
       <div class="hh-text"><p class="hh-hello">${hello}</p>
         <h1>স্পোকেন ইংলিশের <span>নাট বল্টু</span></h1>
@@ -139,7 +139,7 @@ function search() {
     const hits = openPhrases().filter((p) => [p.bn, plain(p.en), p.say, plain(p.ex.en), p.ex.bn].some((s) => s.toLowerCase().includes(q)));
     const lessons = D.lessons.filter((l) => l.topic.toLowerCase().includes(q));
     body += hits.length ? `<p class="muted small">${bn(hits.length)}টি ফ্রেজ পাওয়া গেছে</p><div class="phrases">${hits.slice(0, 60).map((p, i) => `<a class="hit-l small" href="#/l/${p.n}/see">পাঠ ${bn(p.n)} →</a>${phraseRow(p, i)}`).join('')}</div>`
-      : emptyState('🤔', 'কোনো ফ্রেজ পাওয়া যায়নি', isUnlocked() ? 'অন্য বানানে চেষ্টা করুন।' : 'ফ্রি সংস্করণে শুধু ৫টি পাঠের ফ্রেজে খোঁজা যায়।');
+      : emptyState('🤔', 'কোনো ফ্রেজ পাওয়া যায়নি', isUnlocked() ? 'অন্য বানানে চেষ্টা করুন।' : `ফ্রি সংস্করণে শুধু ${FREE_COUNT_BN}টি পাঠের ফ্রেজে খোঁজা যায়।`);
     if (lessons.length) body += `${section('মিলে যাওয়া পাঠ')}<div class="lesson-list">${lessons.map((l) => `<a class="lesson-row ${canOpen(l.n) ? '' : 'locked'}" href="#/l/${l.n}/see">
       <span class="lr-n" style="--c:${CH_COLOR[l.ch]}">${bn(l.n)}</span><div class="grow"><b>${esc(l.topic)}</b><p class="small muted">${esc(D.chapter[l.ch].bn)}</p></div>
       ${canOpen(l.n) ? '' : `<span class="lock-i">${icon('lock')}</span>`}</a>`).join('')}</div>`;

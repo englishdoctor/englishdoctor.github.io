@@ -1,6 +1,6 @@
 // Offline support: every file of the app is cached on install, then served from the cache.
 // tools/build.py fills in VERSION and FILES.
-const VERSION = "0e1928e9f055";
+const VERSION = "d18c2da73ed6";
 const CACHE = `nutbolt-${VERSION}`;
 const FILES = [
  "./",

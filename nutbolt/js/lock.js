@@ -1,7 +1,8 @@
 // Everything around the locked part: the unlock button (straight to the payment section of the
 // English Doctor website), the three buying steps, and the buy dialog.
 import { on, openModal, toast, render, icon, esc, P } from './core.js';
-import { SALES, payHref, isUnlocked, FREE_LESSONS } from './data.js';
+import { SALES, payHref, isUnlocked, FREE_LESSONS, FREE_COUNT_BN } from './data.js';
+import { bn } from './core.js';
 import { CLOUD, signIn, signOut, checkAccess } from './cloud.js';
 
 const INCLUDED = [
@@ -56,7 +57,7 @@ export function purchaseHtml(title = 'এই পাঠটি কেনার প
 }
 
 /** A compact banner for lists and the home screen. */
-export const unlockBanner = (text = `${FREE_LESSONS.length}টি পাঠ ফ্রি। বাকি ${78 - FREE_LESSONS.length}টি পাঠ খুলতে পুরো অ্যাপ নিন।`) =>
+export const unlockBanner = (text = `${FREE_COUNT_BN}টি পাঠ ফ্রি। বাকি ${bn(78 - FREE_LESSONS.length)}টি পাঠ খুলতে পুরো অ্যাপ নিন।`) =>
   isUnlocked() ? '' : `<div class="card unlock-card"><div class="row"><span class="lock-b">${icon('lock')}</span>
     <p class="grow">${esc(text)}</p></div>${unlockButton()}
     <button class="link small center wide" data-act="buy" data-arg="">কীভাবে কিনবেন? · আগেই কিনেছেন?</button></div>`;

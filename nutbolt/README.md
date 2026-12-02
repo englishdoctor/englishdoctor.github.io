@@ -22,7 +22,7 @@ is never committed. Needs `python-pptx`, `cryptography` and `Pillow`.
 
 ## Free version, login and unlocking
 
-`js/data.js` → `FREE_LESSONS` lists the 5 open lessons and `SALES` the price. Everything else needs a buyer's
+`js/data.js` → `FREE_LESSONS` lists the 11 open lessons and `SALES` the price. Everything else needs a buyer's
 account, exactly like the Password to English and Vocabsolution apps and in the same Firebase project:
 Google login → `nut_enrollments/{gmail}` (set by the admin at `#/admin` after payment) → the key in
 `nut_content/key` → the whole book opens, also offline. "Unlock" buttons open the website's payment section with

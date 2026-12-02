@@ -2,8 +2,11 @@
 // content/free.json ships with the app: every chapter and lesson title, and the full text of the
 // free lessons. The rest of the book is in locked.enc.json and opens for buyers (cloud.js).
 
-/** Lessons open without buying: one from each of five chapters (tools/build.py reads this list). */
-export const FREE_LESSONS = [1, 18, 52, 63, 77];
+/**
+ * Lessons open without buying (tools/build.py reads this list): one from each of five chapters, plus six
+ * linkers & connectives lessons from chapter 6 that matter most when speaking (all but 41).
+ */
+export const FREE_LESSONS = [1, 18, 40, 42, 43, 44, 45, 46, 52, 63, 77];
 
 export const SALES = { price: '২০০ টাকা', priceShort: '৳২০০', whatsapp: '8801682888114', number: '01682888114', page: 'English Doctor' };
 export const LINKS = {
@@ -64,4 +67,5 @@ export function phrase(key) {
   if (!l || l.stub) return null;
   return { ...l.phrases[i], key, n, ex: l.examples[i] };
 }
+export const FREE_COUNT_BN = String(FREE_LESSONS.length).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
 export const TOTAL = { lessons: 78, phrases: 390, chapters: 10 };
