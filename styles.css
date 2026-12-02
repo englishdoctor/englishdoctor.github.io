@@ -499,3 +499,9 @@ a.wallet.is-picked{box-shadow:0 0 0 4px var(--w)}
 /* Nut Bolt app card: the screen around the cover takes the cover's own navy, so it blends in */
 .app .phone__screen--navy{background:linear-gradient(180deg,#24459e 0%,#183784 55%,#0d2766 100%)}
 .app .phone__screen--vocab{background:linear-gradient(180deg,#0a2554 0%,#0c2552 12%,#0b2047 88%,#071a3c 100%)}
+.app .phone__screen--interview{background:linear-gradient(180deg,#132e59 0%,#122c55 12%,#132a50 88%,#13294e 100%)}
+/* Five books: 3 + 2 on wide screens (2 + 2 + 1 on tablets), the last row centred */
+.shop{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
+.shop>.shop__item{flex:0 1 calc((100% - 44px)/3);min-width:0}
+@media (max-width:1100px){.shop>.shop__item{flex-basis:calc((100% - 22px)/2)}}
+@media (max-width:560px){.shop>.shop__item{flex-basis:100%}}

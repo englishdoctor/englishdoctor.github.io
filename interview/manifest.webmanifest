@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "Successful Interview Preparation · English Doctor",
+  "short_name": "Interview Prep",
+  "description": "৭ দিনের ইন্টারভিউ কোর্স: সিমুলেটর, মডেল উত্তর, মক ইন্টারভিউ ও স্কোরকার্ড। প্রতিটা ইন্টারভিউ হোক আত্মবিশ্বাসের সাথে।",
+  "lang": "bn",
+  "dir": "ltr",
+  "start_url": "./#/home",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0E2A54",
+  "theme_color": "#0E2A54",
+  "categories": ["education", "business", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "ইন্টারভিউ সিমুলেটর", "url": "./#/sim/random", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "মক ইন্টারভিউ", "url": "./#/mock", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "পিচ বিল্ডার", "url": "./#/tool/pitch", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
