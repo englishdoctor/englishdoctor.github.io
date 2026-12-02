@@ -5,7 +5,7 @@
 /** Pages open without buying (tools/build.py reads this list): a taste of every part of the book. */
 export const FREE_PAGES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 30, 31, 32, 54, 55, 56, 57, 76, 77, 78, 98];
 
-export const SALES = { price: '৩০০ টাকা', whatsapp: '8801682888114', number: '01682888114', page: 'English Doctor' };
+export const SALES = { price: '২৫০ টাকা', whatsapp: '8801682888114', number: '01682888114', page: 'English Doctor' };
 export const LINKS = {
   site: 'https://englishdoctor.github.io/',
   facebook: 'https://www.facebook.com/englishdoctorb',

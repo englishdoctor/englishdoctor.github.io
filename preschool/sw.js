@@ -1,6 +1,6 @@
 // Offline support: every file of the app is cached on install, then served from the cache.
 // tools/build.py fills in VERSION and FILES.
-const VERSION = "537aff62cee8";
+const VERSION = "a598292d695f";
 const CACHE = `preschool-${VERSION}`;
 const FILES = [
  "./",
