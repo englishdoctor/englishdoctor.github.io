@@ -6,7 +6,7 @@
 export const FREE_DAYS = [1];
 export const FREE_SLIDES = [65, 66, 67];
 
-export const SALES = { price: '৩০০ টাকা', whatsapp: '8801682888114', number: '01682888114', page: 'English Doctor' };
+export const SALES = { price: '৪৫০ টাকা', whatsapp: '8801682888114', number: '01682888114', page: 'English Doctor' };
 export const LINKS = {
   site: 'https://englishdoctor.github.io/',
   facebook: 'https://www.facebook.com/englishdoctorb',

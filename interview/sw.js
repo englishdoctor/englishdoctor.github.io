@@ -1,6 +1,6 @@
 // Offline support: every file of the app is cached on install, then served from the cache.
 // tools/build.py fills in VERSION and FILES.
-const VERSION = "ec0f78b3cfa1";
+const VERSION = "c6ff6e06f9ab";
 const CACHE = `interview-${VERSION}`;
 const FILES = [
  "./",
