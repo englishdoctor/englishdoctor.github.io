@@ -1,0 +1,206 @@
+// Accounts and the real lock, exactly like the other English Doctor apps (same Firebase project):
+// Google login → ps_enrollments/{gmail} (set by the admin after payment) → ps_content/key,
+// which only enrolled buyers and admins can read → decrypt locked.enc.json → the whole book opens.
+// The key is cached on the device so the full app also works offline; it is removed on logout,
+// or when the enrolment is switched off or expires (checked whenever the app is online).
+import { applyFullContent, setUnlocked, isUnlocked } from './data.js';
+import { P, subscribe, replaceProgress } from './core.js';
+
+const FB_VER = '10.12.2';
+const KEY_CACHE = 'preschool.key';
+export const CLOUD = { status: 'off', user: null, enrolled: null, admin: false, keySet: null, error: '', db: null, auth: null };
+// status: off (no config) | loading | offline | out (signed out) | checking | ready | error
+let rerender = () => {};
+export const onCloudChange = (fn) => { rerender = fn; };
+
+const b64bytes = (s) => {
+  s = s.replace(/-/g, '+').replace(/_/g, '/');
+  s += '='.repeat((4 - (s.length % 4)) % 4);
+  return Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+};
+
+let encCache = null;
+const lockedFile = () => (encCache ??= fetch('locked.enc.json').then((r) => { if (!r.ok) throw new Error('locked.enc.json'); return r.json(); }));
+
+async function decrypt(k) {
+  const enc = await lockedFile();
+  const key = await crypto.subtle.importKey('raw', b64bytes(k), 'AES-GCM', false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64bytes(enc.iv) }, key, b64bytes(enc.ct));
+  return { full: JSON.parse(new TextDecoder().decode(pt)), kid: enc.kid };
+}
+
+function readCache() { try { return JSON.parse(localStorage.getItem(KEY_CACHE) || 'null'); } catch { return null; } }
+function writeCache(o) { try { localStorage.setItem(KEY_CACHE, JSON.stringify(o)); } catch { /* private mode */ } }
+function clearCache() { try { localStorage.removeItem(KEY_CACHE); } catch { /* ignore */ } }
+
+async function unlockWith(k) {
+  const { full } = await decrypt(k);
+  applyFullContent(full);
+  setUnlocked(true);
+}
+
+/** Back to the free version: forget the key and start again from the free content. */
+function relock() {
+  clearCache();
+  if (isUnlocked()) location.reload();
+}
+
+/** On start: a key cached on this device opens the whole book at once, also offline. */
+export async function bootUnlock() {
+  const c = readCache();
+  if (!c?.k) return;
+  try { await unlockWith(c.k); } catch { clearCache(); }
+}
+
+const loadScript = (src) => new Promise((res, rej) => {
+  const s = document.createElement('script');
+  s.src = src; s.onload = res; s.onerror = rej;
+  document.head.appendChild(s);
+});
+
+export async function cloudInit() {
+  const cfg = window.FIREBASE_CONFIG;
+  if (!cfg?.apiKey) { CLOUD.status = 'off'; return; }
+  CLOUD.status = 'loading';
+  try {
+    for (const m of ['app', 'auth', 'firestore']) await loadScript(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-${m}-compat.js`);
+  } catch {
+    CLOUD.status = 'offline';
+    rerender();
+    return;
+  }
+  // Same Firebase project and same website as Password to English, so one Google login serves both apps.
+  firebase.initializeApp(cfg);
+  CLOUD.auth = firebase.auth();
+  CLOUD.db = firebase.firestore();
+  CLOUD.auth.getRedirectResult().catch(() => {});
+  CLOUD.auth.onAuthStateChanged(async (u) => {
+    CLOUD.user = u;
+    if (!u) {
+      Object.assign(CLOUD, { status: 'out', enrolled: null, admin: false });
+      relock();
+      rerender();
+      return;
+    }
+    await checkAccess();
+  });
+}
+
+export async function checkAccess() {
+  const u = CLOUD.user;
+  if (!u) return;
+  CLOUD.status = 'checking';
+  rerender();
+  const email = (u.email || '').toLowerCase();
+  try {
+    const [admin, enr] = await Promise.all([
+      CLOUD.db.doc(`admins/${email}`).get().then((d) => d.exists).catch(() => false),
+      CLOUD.db.doc(`ps_enrollments/${email}`).get(),
+    ]);
+    CLOUD.admin = admin;
+    const e = enr.exists ? enr.data() : null;
+    const exp = e?.expires ? e.expires.toMillis() : null;
+    const live = !!(e && e.active && (!exp || exp > Date.now()));
+    CLOUD.enrolled = e ? { ...e, expMs: exp, lapsed: !live } : false;
+    if (live || admin) {
+      const kd = await CLOUD.db.doc('ps_content/key').get();
+      const k = kd.exists ? kd.data().k : null;
+      CLOUD.keySet = !!k;
+      if (k) {
+        const c = readCache();
+        if (!isUnlocked() || c?.k !== k) await unlockWith(k);
+        writeCache({ uid: u.uid, email, k });
+      }
+    } else {
+      relock();
+    }
+    await pullProgress(u.uid);
+    CLOUD.status = 'ready';
+  } catch (err) {
+    // Offline or temporarily unavailable: keep what this device already has.
+    CLOUD.status = navigator.onLine ? 'error' : 'offline';
+    CLOUD.error = err?.code || String(err);
+  }
+  rerender();
+}
+
+export async function signIn() {
+  if (!CLOUD.auth) {
+    return CLOUD.status === 'off' ? 'লগইন এখনো চালু হয়নি' : 'ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন';
+  }
+  const p = new firebase.auth.GoogleAuthProvider();
+  p.setCustomParameters({ prompt: 'select_account' });
+  try {
+    await CLOUD.auth.signInWithPopup(p);
+  } catch (e) {
+    if (/popup-blocked|operation-not-supported|web-storage-unsupported/.test(e.code || '')) {
+      try { await CLOUD.auth.signInWithRedirect(p); } catch { return 'লগইন করা যায়নি। আবার চেষ্টা করুন।'; }
+    } else if (!/popup-closed|cancelled-popup/.test(e.code || '')) return `লগইন করা যায়নি: ${e.code || 'অজানা সমস্যা'}`;
+  }
+  return '';
+}
+
+export async function signOut() {
+  await pushProgress();
+  try { await CLOUD.auth?.signOut(); } catch { /* ignore */ }
+  relock();
+}
+
+/** The admin opens #/setup/<key> once: the key is checked against locked.enc.json, then stored. */
+export async function storeKey(k) {
+  const { full, kid } = await decrypt(k);
+  await CLOUD.db.doc('ps_content/key').set({
+    k, kid, by: CLOUD.user.email, set: firebase.firestore.FieldValue.serverTimestamp(),
+  });
+  CLOUD.keySet = true;
+  applyFullContent(full);
+  setUnlocked(true);
+  writeCache({ uid: CLOUD.user.uid, email: CLOUD.user.email.toLowerCase(), k });
+}
+
+// ---- progress sync: one small document per learner, merged on login ----------------------------
+
+let timer = null;
+let pulling = false;
+function queuePush() {
+  if (!CLOUD.user || pulling) return;
+  clearTimeout(timer);
+  timer = setTimeout(pushProgress, 15000);
+}
+async function pushProgress() {
+  clearTimeout(timer);
+  if (!CLOUD.user || !CLOUD.db) return;
+  const { settings, ...rest } = P;
+  try {
+    await CLOUD.db.doc(`ps_users/${CLOUD.user.uid}`).set({
+      state: JSON.stringify(rest), email: CLOUD.user.email || '', updated: firebase.firestore.FieldValue.serverTimestamp(),
+    });
+  } catch { /* try again on the next change */ }
+}
+
+function merge(a, b) {
+  const o = { ...a };
+  for (const k of ['bestStreak', 'plays']) o[k] = Math.max(a[k] || 0, b[k] || 0);
+  if ((b.lastActiveDay || 0) > (a.lastActiveDay || 0)) Object.assign(o, { lastActiveDay: b.lastActiveDay, streak: b.streak });
+  o.pages = { ...b.pages };
+  for (const [n, v] of Object.entries(a.pages || {})) o.pages[n] = Math.max(v, o.pages[n] || 0);
+  o.games = { ...b.games };
+  for (const [g, v] of Object.entries(a.games || {})) o.games[g] = Math.max(v, o.games[g] || 0);
+  o.traced = { ...b.traced, ...a.traced };
+  o.child = { ...b.child, ...a.child };
+  if (!o.child.name && b.child?.name) o.child.name = b.child.name;
+  return o;
+}
+
+async function pullProgress(uid) {
+  pulling = true;
+  try {
+    const d = await CLOUD.db.doc(`ps_users/${uid}`).get();
+    if (d.exists) replaceProgress(merge(P, JSON.parse(d.data().state || '{}')));
+  } catch { /* keep local progress */ }
+  pulling = false;
+  queuePush();
+}
+
+subscribe(() => queuePush());
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && timer) pushProgress(); });

@@ -505,3 +505,4 @@ a.wallet.is-picked{box-shadow:0 0 0 4px var(--w)}
 .shop>.shop__item{flex:0 1 calc((100% - 44px)/3);min-width:0}
 @media (max-width:1100px){.shop>.shop__item{flex-basis:calc((100% - 22px)/2)}}
 @media (max-width:560px){.shop>.shop__item{flex-basis:100%}}
+.app .phone__screen--preschool{background:linear-gradient(180deg,#FFF5D9 0%,#FFF5D9 50%,#23C55E 50%,#23C55E 100%)}

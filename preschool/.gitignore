@@ -1,0 +1,4 @@
+__pycache__/
+*.key
+tools/.render/
+tools/.pages.json
