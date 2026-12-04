@@ -256,3 +256,11 @@ small.bn { font-size:.82em; color:#5f6987; font-weight:600; }
 .cl { font-size:20px; font-weight:800; color:#0B2447; }
 .sig { display:flex; justify-content:space-around; margin-top:24px; font-size:13px; } .sig i { display:block; width:130px; border-top:1.5px solid #0B2447; margin:0 auto 4px; }
 @media print { body * { visibility:hidden; } #certbox, #certbox * { visibility:visible; } #certbox { position:fixed; left:0; top:0; width:100%; } }
+/* login + admin */
+.btn.google { background:#fff; color:#1d2540; border:2px solid #dadce0; box-shadow:none; }
+.btn.google .g { font-weight:900; color:#4285F4; font-size:18px; }
+.bsteps { list-style:none; counter-reset:b; display:grid; gap:10px; margin:10px 0; }
+.bsteps li { counter-increment:b; position:relative; padding:10px 10px 10px 48px; background:var(--lt); border-radius:14px; }
+.bsteps li::before { content:counter(b); position:absolute; left:10px; top:10px; width:28px; height:28px; border-radius:50%; background:var(--pri); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; }
+.bsteps li.ok::before { content:"✓"; background:#3FA34D; }
+.adrow { border-bottom:1px dashed #ddd; padding:8px 0; font-size:15px; }

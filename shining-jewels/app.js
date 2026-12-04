@@ -7,43 +7,25 @@ let BOOK = null, CH = null, CUR = 0, TAB = 1;
 const K = (k) => BOOK.id + ":" + k;
 const store = {
   get(k, d) { try { const v = localStorage.getItem(K(k)); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem(K(k), JSON.stringify(v)); } catch (e) {} }
+  set(k, v) { try { localStorage.setItem(K(k), JSON.stringify(v)); } catch (e) {} if (typeof queuePush === "function") queuePush(); }
 };
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const plain = (h) => { const d = document.createElement("div"); d.innerHTML = String(h ?? ""); return d.textContent.trim(); };
 const img = (n, h = 48, cls = "") => (String(n || "").startsWith("<") ? `<span class="rawimg ${cls}" style="--h:${h}px">${n}</span>` : `<img class="${cls}" src="img/${n}.png" alt="" style="height:${h}px" loading="lazy">`);
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-/* ---------------- unlock codes ---------------- */
-const AL = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-const S1 = "ED-Shahjalal-Sultanate", S2 = "-Jewels-৳2027";
-async function sha(s) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return new Uint8Array(b); }
-async function validCode(code) {
-  code = String(code || "").toUpperCase().replace(/\s+/g, "").replace(/[–—_]/g, "-");
-  const m = code.match(/^([A-Z]{2})-?([A-Z2-9]{4})-?([A-Z2-9]{4})$/);
-  if (!m || m[1] !== BOOK.prefix) return false;
-  const h = await sha(S1 + S2 + m[1] + m[2]);
-  let chk = ""; for (let i = 0; i < 4; i++) chk += AL[h[i] & 31];
-  return chk === m[3] ? `${m[1]}-${m[2]}-${m[3]}` : false;
-}
+/* ---------------- lock state (see cloud.js) ---------------- */
 let UNLOCKED = false;
-async function checkUnlock() { const c = store.get("code", ""); UNLOCKED = !!(c && (await validCode(c))); }
 const isFree = (n) => BOOK.free.includes(n);
 const canOpen = (n) => UNLOCKED || isFree(n);
 
 /* ---------------- data ---------------- */
-const OBF = "EnglishDoctor·JewelBox·2027·৳";
-let KEYB = null;
-async function deobf(txt) {
-  if (!KEYB) KEYB = await sha(OBF);
-  const bin = atob(txt.trim()); const out = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i) ^ KEYB[i % 32] ^ ((i * 7) & 255);
-  return JSON.parse(new TextDecoder().decode(out));
-}
 async function loadData(name, free) {
-  const r = await fetch(`data/${name}.${free ? "json" : "dat"}`);
-  if (!r.ok) throw new Error("offline");
-  return free ? r.json() : deobf(await r.text());
+  if (free) { const r = await fetch(`data/${name}.json`); if (!r.ok) throw new Error("offline"); return r.json(); }
+  if (!FULL) throw new Error("locked");
+  const m = name.match(/^(ch|r)(\d+)$/);
+  if (!m) return FULL.exam;
+  return m[1] === "ch" ? FULL.chapters[+m[2]] : FULL.reviews[+m[2]];
 }
 
 /* ---------------- speech ---------------- */
@@ -113,6 +95,8 @@ async function route() {
     else if (a === "review") await viewReview(+b);
     else if (a === "exam") await viewExam();
     else if (a === "unlock") viewUnlock();
+    else if (a === "admin") viewAdmin();
+    else if (a === "setup") viewSetup(b || "");
     else if (a === "cert") viewCert();
     else if (a === "settings") viewSettings();
     else viewHome();
@@ -149,7 +133,7 @@ function viewHome() {
     <a class="gear" href="#/settings" aria-label="Settings">⚙️</a></div>
     <div class="hline"><img src="img/jemi.png" alt="" style="height:54px"><div><div class="bn" style="font-weight:700">আসসালামু আলাইকুম, রত্নবন্ধু!</div><div class="bn small">মোট অগ্রগতি ${avg}%</div><div class="bar big"><i style="width:${avg}%"></i></div></div></div>
     ${last ? `<a class="btn gold" href="#/ch/${last}">▶ চালিয়ে যাও: Chapter ${last}</a>` : `<a class="btn gold" href="#/ch/1">▶ শুরু করো: Chapter 1</a>`}
-    ${UNLOCKED ? "" : `<a class="btn ghost" href="#/unlock">🔓 পুরো বই আনলক করো</a>`}
+    ${UNLOCKED ? "" : `<a class="btn ghost" href="#/unlock">🔓 পুরো বই খুলুন · লগইন</a>`}
     <button class="btn ghost" id="installBtn" hidden>📲 অ্যাপটি ইনস্টল করো</button>
   </header>
   <div class="wrap">${stages}
@@ -159,25 +143,9 @@ function viewHome() {
   setupInstall();
 }
 
-/* ---------------- unlock ---------------- */
-function viewUnlock() {
-  APP.innerHTML = `<div class="topbar"><a href="#/" class="back">←</a><b>পুরো বই আনলক</b></div><div class="wrap">
-  <div class="card"><h3><span class="ic">🔓</span>আনলক কোড দাও</h3>
-   <p class="bn">Chapter 1 সবার জন্য ফ্রি। বাকি সব অধ্যায়, রিভিশন, Jewel Check ও সনদ খুলতে আনলক কোড লাগবে।</p>
-   <input id="code" class="inp" placeholder="${BOOK.prefix}-XXXX-XXXX" autocapitalize="characters" autocomplete="off" value="${esc(store.get("code", ""))}">
-   <button class="btn gold" id="go">আনলক করো</button><div id="msg" class="bn"></div></div>
-  <div class="card"><h3><span class="ic">🛒</span>কোড কীভাবে পাবে?</h3>
-   <ol class="bn list"><li>English Doctor ওয়েবসাইটে যাও এবং বইটি বেছে নাও।</li><li>bKash বা Nagad-এ Send Money করে TrxID দাও।</li><li>যাচাইয়ের পর তোমার আনলক কোড পাঠিয়ে দেওয়া হবে।</li></ol>
-   <a class="btn" href="https://englishdoctor.github.io/" target="_blank" rel="noopener">🌐 englishdoctor.github.io</a></div></div>`;
-  $("#go").onclick = async () => {
-    const c = await validCode($("#code").value);
-    if (c) { store.set("code", c); UNLOCKED = true; $("#msg").innerHTML = "✅ আলহামদুলিল্লাহ! পুরো বই খুলে গেছে।"; toast("আনলক সফল!"); setTimeout(() => (location.hash = "#/"), 1200); }
-    else $("#msg").innerHTML = "❌ কোডটি সঠিক নয়। আবার দেখে লেখো।";
-  };
-}
 function lockedView(what) {
   APP.innerHTML = `<div class="topbar"><a href="#/" class="back">←</a><b>${what}</b></div><div class="wrap"><div class="card center">
-  <div style="font-size:56px">🔒</div><h3 style="justify-content:center">এই অংশটি লক করা</h3><p class="bn">পুরো বই খুলতে আনলক কোড দাও।</p><a class="btn gold" href="#/unlock">🔓 আনলক করো</a></div></div>`;
+  <div style="font-size:56px">🔒</div><h3 style="justify-content:center">এই অংশটি লক করা</h3><p class="bn">পুরো বই খুলতে Gmail দিয়ে লগইন করে কিনে নিন। আগেই কিনে থাকলে লগইন করুন।</p><a class="btn gold" href="#/unlock">🔓 পুরো বই খুলুন</a></div></div>`;
 }
 
 /* ---------------- chapter ---------------- */
@@ -483,13 +451,13 @@ function viewSettings() {
    <select id="vc" class="inp">${vs.map((v) => `<option ${VOICE && v.name === VOICE.name ? "selected" : ""}>${esc(v.name)}</option>`).join("") || "<option>Default</option>"}</select>
    <label class="bn">গতি: <input type="range" id="rt" min="0.6" max="1.2" step="0.05" value="${store.get("rate", 0.9)}"></label><button class="btn" id="tst">▶ পরীক্ষা করো</button></div>
   <div class="card"><h3><span class="ic">📥</span>অফলাইন</h3><div class="bn small">সব অধ্যায় ও ছবি একবারে ডাউনলোড করে রাখো, যাতে ইন্টারনেট ছাড়াও চলে।</div><button class="btn" id="dl">📥 সব ডাউনলোড করো</button><div id="dlm" class="bn small"></div></div>
-  <div class="card"><h3><span class="ic">🔓</span>আনলক</h3><div class="bn">${UNLOCKED ? "✅ পুরো বই খোলা আছে (" + esc(store.get("code", "")) + ")" : "এখন শুধু Chapter 1 খোলা।"}</div>${UNLOCKED ? "" : `<a class="btn gold" href="#/unlock">আনলক করো</a>`}</div>
+  <div class="card"><h3><span class="ic">👤</span>অ্যাকাউন্ট</h3><div class="bn">${CLOUD.user ? "লগইন: <b>" + esc(CLOUD.user.email) + "</b>" : "লগইন করা নেই"}<br>${UNLOCKED ? "✅ পুরো বই খোলা আছে" : "এখন শুধু Chapter 1 খোলা।"}</div><a class="btn gold" href="#/unlock">${UNLOCKED ? "অ্যাকাউন্ট দেখুন" : "🔓 পুরো বই খুলুন"}</a>${CLOUD.admin ? `<a class="btn ghost" href="#/admin">🛠️ অ্যাডমিন প্যানেল</a>` : ""}</div>
   <div class="card"><h3><span class="ic">♻️</span>অগ্রগতি মুছে ফেলো</h3><button class="btn ghost" id="rs">সব অগ্রগতি মুছে দাও</button></div>
   <p class="afoot">${esc(BOOK.title)} · © English Doctor<br>Shahjalal Sultanate (English Doctor)</p></div>`;
   $("#vc").onchange = (e) => { store.set("voice", e.target.value); pickVoice(); };
   $("#rt").oninput = (e) => store.set("rate", +e.target.value);
   $("#tst").onclick = () => say("Assalamu Alaikum! Welcome to " + BOOK.title + ".");
-  $("#rs").onclick = () => { if (confirm("সব অগ্রগতি মুছে যাবে। নিশ্চিত?")) { ["prog", "tot", "fun", "deed", "faces", "wr", "rv", "exam", "last"].forEach((k) => localStorage.removeItem(K(k))); toast("মুছে ফেলা হয়েছে"); } };
+  $("#rs").onclick = () => { if (confirm("সব অগ্রগতি মুছে যাবে। নিশ্চিত?")) { ["prog", "tot", "fun", "deed", "faces", "wr", "rv", "exam", "last"].forEach((k) => localStorage.removeItem(K(k))); pushProgress(); toast("মুছে ফেলা হয়েছে"); } };
   $("#dl").onclick = async () => {
     const m = $("#dlm"); const list = await (await fetch("data/assets.json")).json(); let n = 0;
     const c = await caches.open(CACHE); for (const u of list) { try { if (!(await c.match(u))) { const r = await fetch(u); if (r.ok) await c.put(u, r); } } catch (e) {} n++; if (n % 10 === 0) m.textContent = `${n}/${list.length}…`; }
@@ -512,9 +480,10 @@ function setupInstall() {
 let CACHE = "jewels";
 (async function boot() {
   BOOK = await (await fetch("data/index.json")).json();
-  CACHE = BOOK.id + "-v1";
+  CACHE = BOOK.id + "-v2";
   document.documentElement.dataset.book = BOOK.id;
-  await checkUnlock();
+  await bootUnlock();
+  cloudInit();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   route();
 })();
