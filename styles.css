@@ -588,3 +588,7 @@ a.wallet.is-picked{box-shadow:0 0 0 4px var(--w)}
 .pay{margin-top:0}
 /* book cover on the back phone of the Learning Apps cards */
 .kphone--cover img{object-fit:contain;object-position:center;background:var(--k2)}
+/* Nut Bolt & Interview: spread the two phones so the cover title stays visible */
+.kapp--nut .kphone--a,.kapp--iv .kphone--a{transform:rotate(-6deg) translate(-14px,34px)}
+.kapp--nut .kphone--b,.kapp--iv .kphone--b{transform:rotate(6deg) translate(14px,58px)}
+.kapp--nut .kphone--cover img{padding:10px 4px;box-sizing:border-box}
