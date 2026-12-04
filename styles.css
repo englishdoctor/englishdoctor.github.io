@@ -596,3 +596,7 @@ a.wallet.is-picked{box-shadow:0 0 0 4px var(--w)}
 .kapp--iv .kphone--cover img{object-fit:cover;object-position:0 0}
 .kapp--iv .kphone--a{transform:rotate(-5deg) translate(-24px,30px)}
 .kapp--iv .kphone--b{transform:rotate(6deg) translate(22px,58px)}
+/* Nut Bolt: cover slightly zoomed to fill the screen like the others; headline and features stay visible */
+.kapp--nut .kphone--cover{overflow:hidden}
+.kapp--nut .kphone--cover img{padding:0;object-fit:contain;transform:scale(1.28);background:#091d50}
+.kapp--nut .kphone--cover{background:#091d50}
