@@ -607,3 +607,6 @@ a.wallet.is-picked{box-shadow:0 0 0 4px var(--w)}
 .kapp--nut .kphone--cover{background:#06277a}
 .kapp--nut .kphone--cover img{background:linear-gradient(180deg,#061a4d 0 50%,#082366 50% 100%)}
 .kapp--nut .kphone--cover{background:#061a4d}
+/* a highlighted feature line */
+.list li.list__hot{background:linear-gradient(90deg,var(--yellow-2),#fff3c4);border-radius:12px;padding:8px 10px 8px 38px;font-weight:700;color:var(--navy)}
+.list li.list__hot::before{content:"★";background:var(--navy);color:var(--yellow);left:9px;top:10px}
