@@ -93,6 +93,27 @@
     preview.value = body;
     result.hidden = false;
     result.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+    // Also deliver the message straight to the English Doctor inbox (FormSubmit, no visitor action needed).
+    // WhatsApp cannot be sent automatically from a website, so the WhatsApp button stays for that.
+    var status = document.getElementById('mailStatus');
+    if (d.get('_honey')) return;   // spam bot
+    status.textContent = 'ইমেইলে পাঠানো হচ্ছে…';
+    fetch('https://formsubmit.co/ajax/' + EMAIL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: 'Website enquiry: ' + d.get('subject') + ' — ' + d.get('name'),
+        _template: 'table', _captcha: 'false', _replyto: d.get('email'),
+        Name: d.get('name'), Phone: d.get('phone') || '-', Email: d.get('email'),
+        Subject: d.get('subject'), Message: d.get('message'), Page: location.href
+      })
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && String(j.success) !== 'false'; }); })
+      .then(function (ok) {
+        status.innerHTML = ok ? '✓ আপনার বার্তা English Doctor-এর ইমেইলে পৌঁছে গেছে। দ্রুত উত্তর পেতে WhatsApp-এও পাঠাতে পারেন।'
+          : 'ইমেইল পাঠানো যায়নি। নিচের WhatsApp বা Email বোতাম দিয়ে পাঠান।';
+        status.className = 'form__status ' + (ok ? 'is-ok' : 'is-bad');
+      })
+      .catch(function () { status.textContent = 'ইমেইল পাঠানো যায়নি। নিচের WhatsApp বা Email বোতাম দিয়ে পাঠান।'; status.className = 'form__status is-bad'; });
   });
   document.getElementById('copyMsg').addEventListener('click', function (ev) {
     var btn = ev.currentTarget;

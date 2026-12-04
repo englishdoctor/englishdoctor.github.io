@@ -736,6 +736,7 @@
         <div class="info"><span>📍</span><div><small>Address</small><b>Dhaka, Bangladesh</b></div></div>
       </div>
       <form class="form" id="contactForm">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         <div class="form__row">
           <label>Name *<input id="f-name" name="name" required placeholder="Your name"></label>
           <label>Phone<input id="f-phone" name="phone" type="tel" placeholder="01XXXXXXXXX"></label>
@@ -752,9 +753,10 @@
         <label>Message *<textarea id="f-message" name="message" rows="4" required placeholder="Tell us more..."></textarea></label>
         <button class="btn btn--yellow btn--block" type="submit">Prepare my message</button>
         <div class="form__result" id="formResult" hidden>
-          <p><b>Your message is ready.</b> Choose how to send it:</p>
+          <p class="form__status" id="mailStatus" aria-live="polite"></p>
+          <p><b>WhatsApp-এ পাঠান</b> (সবচেয়ে দ্রুত উত্তর) অথবা নিজের ইমেইল থেকে পাঠান:</p>
           <div class="form__btns">
-            <a class="btn btn--blue" id="sendWa" href="https://wa.me/8801682888114" target="_blank" rel="noopener">Open WhatsApp</a>
+            <a class="btn btn--blue" id="sendWa" href="https://wa.me/8801682888114" target="_blank" rel="noopener">WhatsApp: 01682-888114</a>
             <a class="btn btn--outline" id="sendMail" href="mailto:englishdoctorbd@gmail.com">Open Email</a>
           </div>
           <p class="form__note">If nothing opens, copy the message and send it to WhatsApp <b>+880 1682-888114</b> or <b>englishdoctorbd@gmail.com</b>.</p>
