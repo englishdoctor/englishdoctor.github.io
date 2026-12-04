@@ -574,3 +574,15 @@ a.wallet.is-picked{box-shadow:0 0 0 4px var(--w)}
 
 .nav a{white-space:nowrap}
 @media (min-width:821px) and (max-width:1180px){.nav{gap:14px;font-size:.9rem}.nav .btn--sm{padding:.4em .9em}}
+
+/* ===== Learning Apps grid (same look as Kids Apps; three per row, last row centred) ===== */
+.kapps{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+.kapps > .kapp{flex:0 1 calc((100% - 48px) / 3);min-width:0}
+@media (max-width:1100px){.kapps > .kapp{flex-basis:calc((100% - 24px) / 2)}}
+@media (max-width:860px){.kapps > .kapp{flex-basis:100%}}
+.kids--apps{background:linear-gradient(180deg,var(--tint) 0,#ffffff 45%,#fff8e1 100%)}
+.kapp--vocab{--k:#0b45c9;--k2:#06277a;--kl:#e6eeff}
+.kapp--pte{--k:#5b3cc4;--k2:#2e1a7a;--kl:#ece7fb}
+.kapp--nut{--k:#d9480f;--k2:#8a2c06;--kl:#ffeadf}
+.kapp--iv{--k:#0f766e;--k2:#0b4d48;--kl:#e1f3f1}
+.pay{margin-top:0}
