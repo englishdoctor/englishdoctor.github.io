@@ -592,3 +592,7 @@ a.wallet.is-picked{box-shadow:0 0 0 4px var(--w)}
 .kapp--nut .kphone--a,.kapp--iv .kphone--a{transform:rotate(-6deg) translate(-14px,34px)}
 .kapp--nut .kphone--b,.kapp--iv .kphone--b{transform:rotate(6deg) translate(14px,58px)}
 .kapp--nut .kphone--cover img{padding:10px 4px;box-sizing:border-box}
+/* Interview: show the cover's left part (title) larger and keep it clear of the front phone */
+.kapp--iv .kphone--cover img{object-fit:cover;object-position:0 0}
+.kapp--iv .kphone--a{transform:rotate(-5deg) translate(-24px,30px)}
+.kapp--iv .kphone--b{transform:rotate(6deg) translate(22px,58px)}
