@@ -600,3 +600,5 @@ a.wallet.is-picked{box-shadow:0 0 0 4px var(--w)}
 .kapp--nut .kphone--cover{overflow:hidden}
 .kapp--nut .kphone--cover img{padding:0;object-fit:contain;transform:scale(1.28);background:#091d50}
 .kapp--nut .kphone--cover{background:#091d50}
+/* Nut Bolt: cover fills the whole phone display (no bands), like an app screen */
+.kapp--nut .kphone--cover img{object-fit:cover;object-position:53% 0;transform:none;height:auto}
