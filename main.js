@@ -151,7 +151,10 @@
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ writes: [{ update: { name: name, fields: fields }, currentDocument: { exists: false },
         updateTransforms: [{ fieldPath: 'created', setToServerValue: 'REQUEST_TIME' }] }] })
-    }).then(function (r) { return r.ok; }).catch(function () { return false; });
+    }).then(function (r) {
+      if (!r.ok) r.text().then(function (t) { console.warn('[inbox] save failed', r.status, t); });
+      return r.ok;
+    }).catch(function (e) { console.warn('[inbox] save failed', e); return false; });
   }
 
   // Inbox button in the header: for a signed-in admin (set by /inbox/) show the unread count
