@@ -1,0 +1,242 @@
+{
+ "id": "shining-jewels",
+ "title": "Shining Jewels",
+ "subtitle": "English for Junior Jewels · Book 2",
+ "bn": "শাইনিং জুয়েলস",
+ "ages": "Age 10–15 · Grade 4–9",
+ "prefix": "SJ",
+ "free": [
+  1
+ ],
+ "stages": [
+  {
+   "num": 4,
+   "name": "The Explorer",
+   "bn": "অভিযাত্রী",
+   "ages": "10–11",
+   "grade": "Grade 4–5",
+   "chapters": [
+    {
+     "num": 1,
+     "title": "The Introduction Club",
+     "bn": "পরিচয়ের আড্ডা",
+     "icon": "handshake",
+     "hero": [
+      "chat",
+      "globe",
+      "id"
+     ]
+    },
+    {
+     "num": 2,
+     "title": "Stories from Yesterday",
+     "bn": "গতকালের গল্প",
+     "icon": "scroll",
+     "hero": [
+      "ark",
+      "whale2",
+      "camel"
+     ]
+    },
+    {
+     "num": 3,
+     "title": "Eid Plans and Big Dreams",
+     "bn": "ঈদের পরিকল্পনা ও বড় স্বপ্ন",
+     "icon": "gift2",
+     "hero": [
+      "starmoon",
+      "mosque",
+      "gift2"
+     ]
+    },
+    {
+     "num": 4,
+     "title": "Taller, Faster, the Best!",
+     "bn": "কে সবার সেরা?",
+     "icon": "medal",
+     "hero": [
+      "medal2",
+      "medal",
+      "medal3"
+     ]
+    },
+    {
+     "num": 5,
+     "title": "Smart Shopper at the Bazar",
+     "bn": "বাজারের স্মার্ট ক্রেতা",
+     "icon": "scale",
+     "hero": [
+      "basket2",
+      "onion",
+      "potato"
+     ]
+    },
+    {
+     "num": 6,
+     "title": "Join the Ideas",
+     "bn": "ভাবনা জোড়া লাগাই",
+     "icon": "handshake",
+     "hero": [
+      "puzzle",
+      "link",
+      "chain"
+     ]
+    }
+   ],
+   "review": "r4"
+  },
+  {
+   "num": 5,
+   "name": "The Achiever",
+   "bn": "অর্জনকারী",
+   "ages": "12–13",
+   "grade": "Grade 6–7",
+   "chapters": [
+    {
+     "num": 7,
+     "title": "Rules, Advice and Good Manners",
+     "bn": "নিয়ম, পরামর্শ ও আদব",
+     "icon": "handshake",
+     "hero": [
+      "point",
+      "book",
+      "clock"
+     ]
+    },
+    {
+     "num": 8,
+     "title": "Have You Ever…?",
+     "bn": "তুমি কি কখনো…?",
+     "icon": "heart",
+     "hero": [
+      "airplane2",
+      "mountain",
+      "kaaba"
+     ]
+    },
+    {
+     "num": 9,
+     "title": "While the Rain Was Falling",
+     "bn": "বৃষ্টি যখন পড়ছিল",
+     "icon": "rain",
+     "hero": [
+      "cloud",
+      "rain",
+      "storm"
+     ]
+    },
+    {
+     "num": 10,
+     "title": "Polite Talk, Smart Talk",
+     "bn": "ভদ্র ও স্মার্ট কথা",
+     "icon": "chat",
+     "hero": [
+      "tea",
+      "door",
+      "chat"
+     ]
+    },
+    {
+     "num": 11,
+     "title": "The Sentence Doctor",
+     "bn": "বাক্যের ডাক্তার",
+     "icon": "chat",
+     "hero": [
+      "stetho",
+      "magnify",
+      "pencil"
+     ]
+    },
+    {
+     "num": 12,
+     "title": "Letters, Emails and Messages",
+     "bn": "চিঠি, ইমেইল ও মেসেজ",
+     "icon": "heart",
+     "hero": [
+      "mail",
+      "chat",
+      "pen"
+     ]
+    }
+   ],
+   "review": "r5"
+  },
+  {
+   "num": 6,
+   "name": "The Champion",
+   "bn": "চ্যাম্পিয়ন",
+   "ages": "14–15",
+   "grade": "Grade 8–9",
+   "chapters": [
+    {
+     "num": 13,
+     "title": "The Tense Treasure Map",
+     "bn": "টেন্সের গুপ্তধন মানচিত্র",
+     "icon": "hourglass",
+     "hero": [
+      "map",
+      "hourglass",
+      "clock"
+     ]
+    },
+    {
+     "num": 14,
+     "title": "Made in Bangladesh",
+     "bn": "মেইড ইন বাংলাদেশ",
+     "icon": "muscle",
+     "hero": [
+      "flagbd",
+      "tshirt",
+      "bridge"
+     ]
+    },
+    {
+     "num": 15,
+     "title": "He Said, She Said",
+     "bn": "সে বলল…",
+     "icon": "magnify",
+     "hero": [
+      "chat",
+      "ear",
+      "speak"
+     ]
+    },
+    {
+     "num": 16,
+     "title": "If I Were a Bird…",
+     "bn": "যদি আমি পাখি হতাম…",
+     "icon": "bird",
+     "hero": [
+      "bird",
+      "cloud",
+      "rainbow"
+     ]
+    },
+    {
+     "num": 17,
+     "title": "Speak Your Mind",
+     "bn": "নিজের মত বলো",
+     "icon": "scale",
+     "hero": [
+      "speak",
+      "scale",
+      "bulb"
+     ]
+    },
+    {
+     "num": 18,
+     "title": "My Voice, My Future",
+     "bn": "আমার কণ্ঠ, আমার ভবিষ্যৎ",
+     "icon": "sunrise",
+     "hero": [
+      "sunrise",
+      "rocket",
+      "flagbd"
+     ]
+    }
+   ],
+   "review": "r6"
+  }
+ ],
+ "has_exam": true
+}

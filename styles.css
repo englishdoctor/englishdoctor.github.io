@@ -506,3 +506,67 @@ a.wallet.is-picked{box-shadow:0 0 0 4px var(--w)}
 @media (max-width:1100px){.shop>.shop__item{flex-basis:calc((100% - 22px)/2)}}
 @media (max-width:560px){.shop>.shop__item{flex-basis:100%}}
 .app .phone__screen--preschool{background:linear-gradient(180deg,#FFF5D9 0%,#FFF5D9 50%,#23C55E 50%,#23C55E 100%)}
+
+/* ===== Kids' English Apps (Junior Jewels · Shining Jewels) ===== */
+.kids{background:linear-gradient(180deg,#fff8e1 0,#ffffff 38%,var(--tint) 100%);position:relative;overflow:hidden}
+.kids::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(11,69,201,.07) 1.5px,transparent 1.5px);background-size:24px 24px;pointer-events:none}
+.kids .container{position:relative}
+.new-pill{display:inline-block;background:var(--blue);color:#fff;font-family:Poppins,sans-serif;font-weight:700;font-size:.75rem;letter-spacing:.08em;padding:2px 10px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.kapps{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+.kapp{--k:#1E9E96;--k2:#0f6f69;--kl:#e3f6f4;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.kapp:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(6,39,122,.18)}
+.kapp--sj{--k:#7B4BB7;--k2:#4f2c80;--kl:#f0e9fa}
+.kapp__stage{position:relative;height:300px;background:linear-gradient(150deg,var(--k),var(--k2));display:flex;justify-content:center;align-items:flex-end;gap:0;overflow:hidden}
+.kapp__stage::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1.5px,transparent 1.5px);background-size:20px 20px;pointer-events:none}
+.kphone{width:150px;border-radius:24px;padding:6px;background:var(--ink);box-shadow:0 18px 36px rgba(0,0,0,.35);position:relative;z-index:1}
+.kphone img{border-radius:18px;width:100%;height:auto;aspect-ratio:540/1110;object-fit:cover;object-position:top}
+.kphone--a{transform:rotate(-7deg) translate(18px,34px)}
+.kphone--b{transform:rotate(6deg) translate(-18px,58px);z-index:2}
+.kapp__ribbon{position:absolute;top:16px;left:16px;z-index:3;background:var(--yellow);color:var(--ink);font-weight:700;font-size:.85rem;padding:4px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.kapp__age{position:absolute;top:16px;right:16px;z-index:3;background:rgba(255,255,255,.95);color:var(--k2);font-weight:700;font-size:.85rem;padding:4px 12px;border-radius:999px}
+.kapp__body{padding:24px 24px 22px;display:flex;flex-direction:column;gap:14px;flex:1;min-width:0}
+.kapp__id{display:flex;gap:14px;align-items:center}
+.kapp__id img{width:58px;height:58px;border-radius:16px;flex:none;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.kapp__id h3{font-family:Poppins,"Hind Siliguri",sans-serif;font-size:1.45rem;color:var(--navy);line-height:1.15}
+.kapp__id p{color:var(--k);font-weight:700;font-size:.95rem}
+.kapp__tag{color:var(--muted);font-weight:600}
+.kapp .shop__meta div{background:var(--kl)}
+.kapp .shop__meta b{color:var(--k2)}
+.kapp .list li::before{background:var(--k)}
+.kapp .chips li{border-color:var(--kl);background:var(--kl);color:var(--k2);font-weight:600}
+.kapp__price{display:flex;align-items:baseline;gap:10px;margin-top:auto;padding-top:14px;border-top:1px dashed var(--line)}
+.kapp__price b{font-family:Poppins,"Hind Siliguri",sans-serif;font-size:2rem;font-weight:800;color:var(--blue);line-height:1}
+.kapp__price span{color:var(--muted);font-weight:600;font-size:.95rem}
+.kapp__btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kapp__btns .btn{justify-content:center;text-align:center}
+.btn--try{background:#fff;border-color:var(--k);color:var(--k2)}
+.btn--try:hover{background:var(--kl)}
+.kfeat{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.kfeat div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;box-shadow:0 4px 14px rgba(6,39,122,.05)}
+.kfeat span{font-size:1.9rem;display:block}
+.kfeat b{display:block;color:var(--navy);margin:6px 0 2px}
+.kfeat small{color:var(--muted);font-size:.88rem;line-height:1.4;display:block}
+.ksteps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px;counter-reset:ks}
+.ksteps li{counter-increment:ks;background:var(--navy);color:#fff;border-radius:18px;padding:18px 18px 18px 64px;position:relative}
+.ksteps li::before{content:counter(ks);position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-items:center;font-weight:800}
+.ksteps b{display:block;color:var(--yellow)}
+.ksteps span{color:#dbe6ff;font-size:.95rem}
+.kbundle{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(120deg,var(--yellow),var(--yellow-2));border-radius:20px;padding:20px 26px;box-shadow:0 14px 30px rgba(255,200,31,.35)}
+.kbundle__icons{display:flex}
+.kbundle__icons img{width:56px;height:56px;border-radius:14px;border:3px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.kbundle__icons img+img{margin-left:-14px;transform:rotate(8deg)}
+.kbundle__txt{flex:1;min-width:220px}
+.kbundle__txt h3{color:var(--navy);font-size:1.3rem}
+.kbundle__txt p{color:var(--ink);font-weight:600}
+.kbundle__price{display:flex;align-items:baseline;gap:10px}
+.kbundle__price s{color:var(--muted);font-size:1.1rem}
+.kbundle__price b{font-family:Poppins,"Hind Siliguri",sans-serif;font-size:2.1rem;font-weight:800;color:var(--navy)}
+.kbundle .btn{background:var(--navy);color:#fff}
+.kbundle .btn:hover{background:var(--blue)}
+.knote{text-align:center;color:var(--muted);font-size:.9rem;margin-top:18px}
+@media (max-width:980px){.kfeat{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.kapps{grid-template-columns:1fr}.ksteps{grid-template-columns:1fr}}
+@media (max-width:560px){.kapp__stage{height:250px}.kphone{width:122px}.kapp__btns{grid-template-columns:1fr}.kbundle{justify-content:center;text-align:center}.kbundle__price{justify-content:center}}
+
+.nav a{white-space:nowrap}
+@media (min-width:821px) and (max-width:1180px){.nav{gap:14px;font-size:.9rem}.nav .btn--sm{padding:.4em .9em}}

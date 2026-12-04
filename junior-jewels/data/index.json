@@ -1,0 +1,242 @@
+{
+ "id": "junior-jewels",
+ "title": "English for Junior Jewels",
+ "subtitle": "Book 1 · Little Jewels",
+ "bn": "ইংলিশ ফর জুনিয়র জুয়েলস",
+ "ages": "Age 5–9 · Grade 1–3",
+ "prefix": "JJ",
+ "free": [
+  1
+ ],
+ "stages": [
+  {
+   "num": 1,
+   "name": "Hello, World!",
+   "bn": "হ্যালো, পৃথিবী!",
+   "ages": "6–7",
+   "grade": "Grade 1",
+   "chapters": [
+    {
+     "num": 1,
+     "title": "Hello, Junior Jewels!",
+     "bn": "হ্যালো, জুনিয়র জুয়েলস!",
+     "icon": "mosque",
+     "hero": [
+      "sun",
+      "school",
+      "tree"
+     ]
+    },
+    {
+     "num": 2,
+     "title": "The ABC Party",
+     "bn": "বর্ণমালার মেলা",
+     "icon": "books",
+     "hero": [
+      "balloon",
+      "party",
+      "f_ayesha"
+     ]
+    },
+    {
+     "num": 3,
+     "title": "My Happy Family",
+     "bn": "আমার সুখী পরিবার",
+     "icon": "heart",
+     "hero": [
+      "house2",
+      "f_dadu",
+      "f_dadi"
+     ]
+    },
+    {
+     "num": 4,
+     "title": "Colours and Counting",
+     "bn": "রং আর গোনাগুনি",
+     "icon": "rainbow",
+     "hero": [
+      "rainbow",
+      "palette",
+      "f_maryam"
+     ]
+    },
+    {
+     "num": 5,
+     "title": "My Body, My Friend",
+     "bn": "আমার শরীর, আমার বন্ধু",
+     "icon": "soap",
+     "hero": [
+      "sun",
+      "f_nusrat",
+      "f_rafi"
+     ]
+    },
+    {
+     "num": 6,
+     "title": "Animal Friends",
+     "bn": "পশুপাখি বন্ধুরা",
+     "icon": "paw",
+     "hero": [
+      "house2",
+      "f_dadu",
+      "f_ayaan"
+     ]
+    }
+   ],
+   "review": "r1"
+  },
+  {
+   "num": 2,
+   "name": "My Little World",
+   "bn": "আমার ছোট্ট পৃথিবী",
+   "ages": "7–8",
+   "grade": "Grade 2",
+   "chapters": [
+    {
+     "num": 7,
+     "title": "The Magic School Bag",
+     "bn": "জাদুর স্কুলব্যাগ",
+     "icon": "books",
+     "hero": [
+      "backpack",
+      "pencil",
+      "books"
+     ]
+    },
+    {
+     "num": 8,
+     "title": "Who Is He? Who Is She?",
+     "bn": "ও কে?",
+     "icon": "handshake",
+     "hero": [
+      "tree",
+      "f_rafi",
+      "f_ayaan"
+     ]
+    },
+    {
+     "num": 9,
+     "title": "Happy, Sad, Super!",
+     "bn": "আমার মনের কথা",
+     "icon": "smile",
+     "hero": [
+      "smile",
+      "f_sad",
+      "f_surprised"
+     ]
+    },
+    {
+     "num": 10,
+     "title": "Let's Eat Together",
+     "bn": "চলো একসাথে খাই",
+     "icon": "plate",
+     "hero": [
+      "plate",
+      "rice",
+      "fish"
+     ]
+    },
+    {
+     "num": 11,
+     "title": "Where Is My Cat?",
+     "bn": "বিড়ালটা গেল কোথায়?",
+     "icon": "box",
+     "hero": [
+      "sofa",
+      "cat",
+      "box"
+     ]
+    },
+    {
+     "num": 12,
+     "title": "Big Elephant, Tiny Ant",
+     "bn": "বড় হাতি, ছোট্ট পিঁপড়া",
+     "icon": "ant",
+     "hero": [
+      "elephant",
+      "ant",
+      "giraffe"
+     ]
+    }
+   ],
+   "review": "r2"
+  },
+  {
+   "num": 3,
+   "name": "Busy, Busy Days",
+   "bn": "ব্যস্ত দিনগুলো",
+   "ages": "8–9",
+   "grade": "Grade 3",
+   "chapters": [
+    {
+     "num": 13,
+     "title": "Tick-Tock, My Day",
+     "bn": "আমার সারাদিন",
+     "icon": "mosque",
+     "hero": [
+      "clock",
+      "sunrise",
+      "moon"
+     ]
+    },
+    {
+     "num": 14,
+     "title": "What Are You Doing?",
+     "bn": "তুমি এখন কী করছ?",
+     "icon": "broom",
+     "hero": [
+      "f_ammu",
+      "pan",
+      "f_rafi"
+     ]
+    },
+    {
+     "num": 15,
+     "title": "I Can Fly a Kite!",
+     "bn": "আমি ঘুড়ি ওড়াতে পারি!",
+     "icon": "star",
+     "hero": [
+      "kite",
+      "kite",
+      "f_rafi"
+     ]
+    },
+    {
+     "num": 16,
+     "title": "A Pond in My Village",
+     "bn": "আমার গ্রামের পুকুর",
+     "icon": "water_wave",
+     "hero": [
+      "house2",
+      "mosque",
+      "tree"
+     ]
+    },
+    {
+     "num": 17,
+     "title": "Question Detectives",
+     "bn": "প্রশ্ন গোয়েন্দা",
+     "icon": "key",
+     "hero": [
+      "magnify",
+      "question",
+      "question"
+     ]
+    },
+    {
+     "num": 18,
+     "title": "A Day at the Village Fair",
+     "bn": "গ্রামের মেলায় একদিন",
+     "icon": "moneybag",
+     "hero": [
+      "ferris",
+      "carousel",
+      "balloon"
+     ]
+    }
+   ],
+   "review": "r3"
+  }
+ ],
+ "has_exam": false
+}

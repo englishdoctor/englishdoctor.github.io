@@ -1,0 +1,30 @@
+{
+ "name": "Shining Jewels",
+ "short_name": "Shining Jewels",
+ "description": "Communicative English for ages 10–15 · © English Doctor",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#FBF8FF",
+ "theme_color": "#7B4BB7",
+ "orientation": "portrait",
+ "lang": "en",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
