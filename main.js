@@ -97,6 +97,7 @@
     // WhatsApp cannot be sent automatically from a website, so the WhatsApp button stays for that.
     var status = document.getElementById('mailStatus');
     if (d.get('_honey')) return;   // spam bot
+    saveToInbox({ type: 'enquiry', name: d.get('name'), phone: d.get('phone'), email: d.get('email'), subject: d.get('subject'), message: d.get('message') });
     status.textContent = 'ইমেইলে পাঠানো হচ্ছে…';
     fetch('https://formsubmit.co/ajax/' + EMAIL, {
       method: 'POST',
@@ -135,6 +136,41 @@
   var isAndroid = /Android/i.test(navigator.userAgent);
   var bnDigits = '০১২৩৪৫৬৭৮৯';
   function bn(n) { return String(n).replace(/\d/g, function (d) { return bnDigits[d]; }); }
+
+  // ===== Inbox: every enquiry and payment form is also saved to Firestore → enquiries,
+  // where the admin reads it at /inbox/ (Google login, admins only). No SDK needed here: one REST call.
+  var FS_PROJECT = 'password-to-english', FS_KEY = 'AIzaSyA6v5B7oEjybw9jryrux-4HxAI3phqWmjU';
+  function saveToInbox(o) {
+    var id = ''; var al = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    var rnd = new Uint8Array(20); (window.crypto || window.msCrypto).getRandomValues(rnd);
+    for (var i = 0; i < 20; i++) id += al[rnd[i] % al.length];
+    var fields = { read: { booleanValue: false }, status: { stringValue: 'new' }, page: { stringValue: location.href.slice(0, 300) } };
+    Object.keys(o).forEach(function (k) { var v = o[k]; if (v === null || v === undefined || v === '') return; fields[k] = { stringValue: String(v).slice(0, k === 'message' ? 3000 : 300) }; });
+    var name = 'projects/' + FS_PROJECT + '/databases/(default)/documents/enquiries/' + id;
+    return fetch('https://firestore.googleapis.com/v1/projects/' + FS_PROJECT + '/databases/(default)/documents:commit?key=' + FS_KEY, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ writes: [{ update: { name: name, fields: fields }, currentDocument: { exists: false },
+        updateTransforms: [{ fieldPath: 'created', setToServerValue: 'REQUEST_TIME' }] }] })
+    }).then(function (r) { return r.ok; }).catch(function () { return false; });
+  }
+
+  // Inbox button in the header: for a signed-in admin (set by /inbox/) show the unread count
+  (function () {
+    var badge = document.getElementById('inboxBadge');
+    var admin = false; try { admin = localStorage.getItem('ed.admin') === '1'; } catch (e) {}
+    if (!badge || !admin) return;
+    function load(src) { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+    var v = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-';
+    load(v + 'app-compat.js').then(function () { return load(v + 'auth-compat.js'); }).then(function () { return load(v + 'firestore-compat.js'); }).then(function () {
+      firebase.initializeApp({ apiKey: FS_KEY, authDomain: FS_PROJECT + '.firebaseapp.com', projectId: FS_PROJECT });
+      firebase.auth().onAuthStateChanged(function (u) {
+        if (!u) return;
+        firebase.firestore().collection('enquiries').where('read', '==', false).limit(99).onSnapshot(function (s) {
+          var n = s.size; badge.textContent = n > 98 ? '99+' : String(n).replace(/\d/g, function (d) { return bnDigits[d]; }); badge.hidden = !n;
+        }, function () {});
+      });
+    }).catch(function () {});
+  })();
   function price() { return bookSel.options[bookSel.selectedIndex].dataset.price; }
   function syncPrice() {
     due.innerHTML = 'পাঠাতে হবে: <b>৳' + bn(price()) + '</b>';
@@ -228,6 +264,11 @@
       (d.get('email') && !document.getElementById('emailField').hidden ? '\nঅ্যাপে লগইনের ইমেইল: ' + String(d.get('email')).trim() : '');
     var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
     document.getElementById('payWa').href = url;
+    if (!payForm.dataset.saved || payForm.dataset.saved !== String(d.get('trx')).trim().toUpperCase()) {
+      payForm.dataset.saved = String(d.get('trx')).trim().toUpperCase();
+      saveToInbox({ type: 'payment', name: d.get('name'), email: (!document.getElementById('emailField').hidden && d.get('email')) ? String(d.get('email')).trim().toLowerCase() : '',
+        item: item, amount: price(), trx: payForm.dataset.saved, method: d.get('method') });
+    }
     payPreview.value = msg;
     payResult.hidden = false;
     payResult.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });

@@ -1,0 +1,205 @@
+rules_version = '2';
+// Firestore security rules for the English Doctor apps (Firebase project "password-to-english").
+// Paste the WHOLE file into Firebase console → Firestore Database → Rules → Publish.
+// It keeps every rule of the earlier apps unchanged and adds the Junior Jewels and Shining Jewels ones.
+//
+// Shared
+//   admins/{email}             : who can open the admin panels. Created by hand in the console.
+// Password to English
+//   enrollments/{email}        : enrolled students, keyed by lower-case Gmail.
+//   content/{doc}              : the key for classes 4–24. Enrolled students only.
+//   users/{uid}                : each student's own progress.
+// Vocabsolution
+//   vocab_enrollments/{email}  : buyers of the full app, keyed by lower-case Gmail.
+//   vocab_content/{doc}        : the key for the full book. Enrolled buyers only.
+//   vocab_users/{uid}          : each learner's own progress.
+// স্পোকেন ইংলিশের নাট বল্টু
+//   nut_enrollments/{email}    : buyers of the full app, keyed by lower-case Gmail.
+//   nut_content/{doc}          : the key for the whole book. Enrolled buyers only.
+//   nut_users/{uid}            : each learner's own progress.
+// Successful Interview Preparation
+//   iv_enrollments/{email}     : buyers of the full course app, keyed by lower-case Gmail.
+//   iv_content/{doc}           : the key for the whole course. Enrolled buyers only.
+//   iv_users/{uid}             : each learner's own progress.
+// প্রি স্কুল গাইড
+//   ps_enrollments/{email}     : buyers of the full book app, keyed by lower-case Gmail.
+//   ps_content/{doc}           : the key for the whole book. Enrolled buyers only.
+//   ps_users/{uid}             : each child's progress, under the parent's login.
+// Website inbox
+//   enquiries/{id}             : contact and payment messages from englishdoctor.github.io. Anyone may create
+//                                (checked shape, sizes, server time); only admins read, update or delete.
+// English for Junior Jewels (Book 1) / Shining Jewels (Book 2)
+//   jj_enrollments/{email}, sj_enrollments/{email} : buyers of the full book app, keyed by lower-case Gmail.
+//   jj_content/{doc},       sj_content/{doc}       : the key for the whole book. Enrolled buyers only.
+//   jj_users/{uid},         sj_users/{uid}         : each learner's own progress.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function verified() {
+      return signedIn() && request.auth.token.email != null && request.auth.token.email_verified == true;
+    }
+    function myEmail() { return request.auth.token.email.lower(); }
+    function isAdmin() {
+      return verified() && exists(/databases/$(database)/documents/admins/$(myEmail()));
+    }
+    function isEnrolled() {
+      let path = /databases/$(database)/documents/enrollments/$(myEmail());
+      let e = get(path).data;
+      return verified() && exists(path) && e.active == true
+        && (e.get('expires', null) == null || e.expires > request.time);
+    }
+    function isNutEnrolled() {
+      let path = /databases/$(database)/documents/nut_enrollments/$(myEmail());
+      let e = get(path).data;
+      return verified() && exists(path) && e.active == true
+        && (e.get('expires', null) == null || e.expires > request.time);
+    }
+    function isIvEnrolled() {
+      let path = /databases/$(database)/documents/iv_enrollments/$(myEmail());
+      let e = get(path).data;
+      return verified() && exists(path) && e.active == true
+        && (e.get('expires', null) == null || e.expires > request.time);
+    }
+    function isPsEnrolled() {
+      let path = /databases/$(database)/documents/ps_enrollments/$(myEmail());
+      let e = get(path).data;
+      return verified() && exists(path) && e.active == true
+        && (e.get('expires', null) == null || e.expires > request.time);
+    }
+    function isVocabEnrolled() {
+      let path = /databases/$(database)/documents/vocab_enrollments/$(myEmail());
+      let e = get(path).data;
+      return verified() && exists(path) && e.active == true
+        && (e.get('expires', null) == null || e.expires > request.time);
+    }
+
+    function isJjEnrolled() {
+      let path = /databases/$(database)/documents/jj_enrollments/$(myEmail());
+      let e = get(path).data;
+      return verified() && exists(path) && e.active == true
+        && (e.get('expires', null) == null || e.expires > request.time);
+    }
+    function isSjEnrolled() {
+      let path = /databases/$(database)/documents/sj_enrollments/$(myEmail());
+      let e = get(path).data;
+      return verified() && exists(path) && e.active == true
+        && (e.get('expires', null) == null || e.expires > request.time);
+    }
+
+    match /admins/{email} {
+      allow read: if verified() && email == myEmail();
+      allow write: if false;
+    }
+
+    // ---- Password to English (unchanged) ----
+    match /enrollments/{email} {
+      allow get: if isAdmin() || (verified() && email == myEmail());
+      allow list, write: if isAdmin();
+    }
+    match /content/{doc} {
+      allow read: if isAdmin() || isEnrolled();
+      allow write: if isAdmin();
+    }
+    match /users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+      allow read: if isAdmin();
+    }
+
+    // ---- Vocabsolution ----
+    match /vocab_enrollments/{email} {
+      allow get: if isAdmin() || (verified() && email == myEmail());
+      allow list, write: if isAdmin();
+    }
+    match /vocab_content/{doc} {
+      allow read: if isAdmin() || isVocabEnrolled();
+      allow write: if isAdmin();
+    }
+    match /vocab_users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+      allow read: if isAdmin();
+    }
+
+    // ---- স্পোকেন ইংলিশের নাট বল্টু ----
+    match /nut_enrollments/{email} {
+      allow get: if isAdmin() || (verified() && email == myEmail());
+      allow list, write: if isAdmin();
+    }
+    match /nut_content/{doc} {
+      allow read: if isAdmin() || isNutEnrolled();
+      allow write: if isAdmin();
+    }
+    match /nut_users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+      allow read: if isAdmin();
+    }
+
+    // ---- Successful Interview Preparation ----
+    match /iv_enrollments/{email} {
+      allow get: if isAdmin() || (verified() && email == myEmail());
+      allow list, write: if isAdmin();
+    }
+    match /iv_content/{doc} {
+      allow read: if isAdmin() || isIvEnrolled();
+      allow write: if isAdmin();
+    }
+    match /iv_users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+      allow read: if isAdmin();
+    }
+
+    // ---- প্রি স্কুল গাইড ----
+    match /ps_enrollments/{email} {
+      allow get: if isAdmin() || (verified() && email == myEmail());
+      allow list, write: if isAdmin();
+    }
+    match /ps_content/{doc} {
+      allow read: if isAdmin() || isPsEnrolled();
+      allow write: if isAdmin();
+    }
+    match /ps_users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+      allow read: if isAdmin();
+    }
+
+    // ---- English for Junior Jewels ----
+    match /jj_enrollments/{email} {
+      allow get: if isAdmin() || (verified() && email == myEmail());
+      allow list, write: if isAdmin();
+    }
+    match /jj_content/{doc} {
+      allow read: if isAdmin() || isJjEnrolled();
+      allow write: if isAdmin();
+    }
+    match /jj_users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+      allow read: if isAdmin();
+    }
+
+    // ---- Shining Jewels ----
+    match /sj_enrollments/{email} {
+      allow get: if isAdmin() || (verified() && email == myEmail());
+      allow list, write: if isAdmin();
+    }
+    match /sj_content/{doc} {
+      allow read: if isAdmin() || isSjEnrolled();
+      allow write: if isAdmin();
+    }
+    match /sj_users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+      allow read: if isAdmin();
+    }
+  
+    // ---- Website inbox (englishdoctor.github.io → /inbox/) ----
+    function shortStr(k, n) { return !(k in request.resource.data) || (request.resource.data[k] is string && request.resource.data[k].size() <= n); }
+    match /enquiries/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['type','name','phone','email','subject','message','item','amount','trx','method','page','created','read','status'])
+        && request.resource.data.type in ['enquiry', 'payment']
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 300
+        && shortStr('phone', 300) && shortStr('email', 300) && shortStr('subject', 300) && shortStr('message', 3000)
+        && shortStr('item', 300) && shortStr('amount', 300) && shortStr('trx', 300) && shortStr('method', 300) && shortStr('page', 300)
+        && request.resource.data.created == request.time
+        && request.resource.data.read == false && request.resource.data.status == 'new';
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}

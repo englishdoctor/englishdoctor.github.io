@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ইনবক্স · English Doctor BD</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#06277a">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0b45c9;--blue-2:#2d7bff;--navy:#06277a;--ink:#041646;--yellow:#ffc81f;--yellow-2:#ffdb63;--tint:#eef4ff;--muted:#4a5878;--line:#d8e3fb;--ok:#127a46;--bad:#c0392b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hind Siliguri","Poppins",system-ui,sans-serif;color:var(--ink);background:var(--tint);font-size:16px;line-height:1.55}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+.top{position:sticky;top:0;z-index:10;background:linear-gradient(90deg,var(--navy),var(--blue));color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.top img{width:40px;height:40px;border-radius:50%;background:#fff}
+.top h1{font-size:1.15rem;line-height:1.1}
+.top small{display:block;opacity:.85;font-size:.8rem}
+.top .sp{flex:1}
+.top a,.top button{color:#fff;text-decoration:none;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px;font-weight:600;cursor:pointer;font-size:.9rem}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 6px 18px rgba(6,39,122,.06)}
+.center{text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid transparent;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer;text-decoration:none;font-size:.95rem}
+.btn--y{background:var(--yellow);color:var(--ink)}
+.btn--b{background:var(--blue);color:#fff}
+.btn--o{background:#fff;border-color:var(--line);color:var(--navy)}
+.btn--g{background:#fff;color:#1d2540;border-color:#dadce0}
+.btn--g b{color:#4285F4;font-size:1.1rem}
+.btn--sm{padding:5px 12px;font-size:.85rem}
+.btn--wa{background:#25D366;color:#fff}
+.btn--del{background:#fff;border-color:#f3c0b8;color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.stats b{display:block;font-family:Poppins,sans-serif;font-size:1.5rem;color:var(--blue);line-height:1.1}
+.stats span{font-size:.85rem;color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bar input,.bar select{border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff}
+.bar input{flex:1;min-width:200px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;font-weight:600;cursor:pointer;color:var(--muted)}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tab i{font-style:normal;background:var(--yellow);color:var(--ink);border-radius:999px;padding:0 7px;margin-left:4px;font-size:.8rem}
+.list{display:grid;gap:10px}
+.msg{background:#fff;border:1px solid var(--line);border-left:6px solid var(--line);border-radius:14px;overflow:hidden}
+.msg.unread{border-left-color:var(--yellow);box-shadow:0 4px 14px rgba(255,200,31,.25)}
+.msg.payment{border-left-color:#e2136e}
+.msg.payment.unread{border-left-color:#e2136e;box-shadow:0 4px 14px rgba(226,19,110,.18)}
+.head{display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer}
+.av{flex:0 0 42px;height:42px;border-radius:50%;background:var(--tint);color:var(--blue);display:grid;place-items:center;font-weight:800;font-family:Poppins,sans-serif}
+.payment .av{background:#fdeef5;color:#e2136e}
+.hd{flex:1;min-width:0}
+.hd b{display:block;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd span{display:block;color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{text-align:right;font-size:.8rem;color:var(--muted);white-space:nowrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--yellow);margin-right:4px}
+.chip{font-style:normal;display:inline-block;border-radius:999px;padding:0 9px;font-size:.78rem;font-weight:700;margin-top:3px}
+.st-new{background:#fff3c4;color:#8a5a00}.st-contacted{background:#e6eeff;color:var(--blue)}.st-enrolled{background:#e3f6ec;color:var(--ok)}.st-closed{background:#eee;color:#666}
+.type{background:var(--tint);color:var(--navy)}.payment .type{background:#fdeef5;color:#e2136e}
+.body{border-top:1px dashed var(--line);padding:14px;display:none}
+.msg.open .body{display:block}
+.grid{display:grid;grid-template-columns:140px 1fr;gap:4px 12px;font-size:.95rem}
+.grid dt{color:var(--muted)}
+.grid dd{font-weight:600;word-break:break-word}
+.text{white-space:pre-wrap;background:var(--tint);border-radius:12px;padding:10px 12px;margin:10px 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.acts select{border:1.5px solid var(--line);border-radius:999px;padding:5px 10px;background:#fff;font-weight:600}
+textarea.note{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:10px;min-height:60px}
+.muted{color:var(--muted)}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-weight:600;transition:.3s;z-index:20;opacity:0}
+.toast.on{transform:translate(-50%,0);opacity:1}
+@media (max-width:640px){#who,.top small{display:none}.top a{white-space:nowrap}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.grid dt{margin-top:6px}.meta{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="../" style="background:none;border:0;padding:0"><img src="../assets/logo.png" alt="English Doctor"></a>
+  <div><h1>ইনবক্স</h1><small>কোয়েরি ও পেমেন্টের বার্তা · English Doctor BD</small></div>
+  <div class="sp"></div>
+  <span id="who" class="muted" style="color:#dbe6ff;font-size:.85rem"></span>
+  <a href="../">← ওয়েবসাইট</a>
+</header>
+<main class="wrap" id="app"><div class="card center">লোড হচ্ছে…</div></main>
+<div class="toast" id="toast"></div>
+
+<script src="firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// English Doctor BD — inbox for the website's enquiry and payment messages.
+// Messages live in Firestore → enquiries (written by the website forms); only admins (admins/{gmail}) can read them.
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var app = $('#app');
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var bnD = '০১২৩৪৫৬৭৮৯', bn = function (n) { return String(n).replace(/\d/g, function (d) { return bnD[d]; }); };
+  var STATUS = { new: 'নতুন', contacted: 'যোগাযোগ করা হয়েছে', enrolled: 'ভর্তি / সম্পন্ন', closed: 'বাদ' };
+  var TYPE = { enquiry: 'কোয়েরি', payment: 'পেমেন্ট' };
+  var S = { docs: [], tab: 'all', q: '', open: null, limit: 100, unsub: null };
+  function toast(t) { var d = $('#toast'); d.textContent = t; d.classList.add('on'); clearTimeout(d._t); d._t = setTimeout(function () { d.classList.remove('on'); }, 2400); }
+  function when(ts) {
+    if (!ts || !ts.toDate) return '';
+    var d = ts.toDate(), now = new Date(), diff = (now - d) / 60000;
+    if (diff < 1) return 'এইমাত্র';
+    if (diff < 60) return bn(Math.floor(diff)) + ' মিনিট আগে';
+    if (diff < 1440 && d.getDate() === now.getDate()) return 'আজ ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + ', ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  }
+  function phoneLink(p) { p = String(p || '').replace(/[^\d+]/g, ''); if (!p) return ''; if (/^01\d{9}$/.test(p)) p = '88' + p; return p.replace(/^\+/, ''); }
+
+  firebase.initializeApp(window.FIREBASE_CONFIG);
+  var auth = firebase.auth(), db = firebase.firestore();
+  auth.getRedirectResult().catch(function () {});
+
+  function login(msg) {
+    app.innerHTML = '<div class="card center" style="max-width:460px;margin:40px auto"><img src="../assets/logo.png" alt="" style="width:84px;border-radius:50%;margin:0 auto 10px">' +
+      '<h2 style="color:var(--navy)">ইনবক্সে লগইন করুন</h2><p class="muted" style="margin:6px 0 16px">শুধু English Doctor-এর অ্যাডমিন Gmail দিয়ে খোলে।</p>' +
+      (msg ? '<p style="color:var(--bad);margin-bottom:12px">' + msg + '</p>' : '') +
+      '<button class="btn btn--g" id="signin"><b>G</b> Google দিয়ে লগইন করুন</button></div>';
+    $('#signin').onclick = function () {
+      var p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
+      auth.signInWithPopup(p).catch(function (e) { if (/popup-blocked|operation-not-supported/.test(e.code || '')) auth.signInWithRedirect(p); else if (!/popup-closed|cancelled-popup/.test(e.code || '')) toast('লগইন হয়নি: ' + (e.code || e)); });
+    };
+  }
+  auth.onAuthStateChanged(function (u) {
+    if (S.unsub) { S.unsub(); S.unsub = null; }
+    $('#who').textContent = u ? u.email : '';
+    if (!u) { try { localStorage.removeItem('ed.admin'); } catch (e) {} login(); return; }
+    var email = (u.email || '').toLowerCase();
+    db.doc('admins/' + email).get().then(function (d) {
+      if (!d.exists) { try { localStorage.removeItem('ed.admin'); } catch (e) {} login('এই Gmail (' + esc(email) + ') অ্যাডমিন নয়। অন্য অ্যাকাউন্টে লগইন করুন।'); auth.signOut(); return; }
+      try { localStorage.setItem('ed.admin', '1'); } catch (e) {}
+      listen();
+    }).catch(function () { login('যাচাই করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।'); });
+  });
+
+  function listen() {
+    app.innerHTML = '<div class="card center">বার্তা আনা হচ্ছে…</div>';
+    S.unsub = db.collection('enquiries').orderBy('created', 'desc').limit(S.limit).onSnapshot(function (snap) {
+      S.docs = snap.docs.map(function (d) { var x = d.data(); x.id = d.id; return x; });
+      render();
+    }, function (e) {
+      app.innerHTML = '<div class="card center">বার্তা আনা যায়নি (' + esc(e.code || e) + ')।<br><span class="muted">Firebase Rules-এ ইনবক্সের নিয়ম Publish করা হয়েছে কিনা দেখুন।</span></div>';
+    });
+  }
+
+  function filtered() {
+    var q = S.q.trim().toLowerCase();
+    return S.docs.filter(function (m) {
+      if (S.tab === 'unread' && m.read) return false;
+      if (S.tab === 'enquiry' && m.type !== 'enquiry') return false;
+      if (S.tab === 'payment' && m.type !== 'payment') return false;
+      if (STATUS[S.tab] && m.status !== S.tab) return false;
+      if (!q) return true;
+      return [m.name, m.phone, m.email, m.subject, m.message, m.item, m.trx].join(' ').toLowerCase().indexOf(q) >= 0;
+    });
+  }
+  function count(f) { return S.docs.filter(f).length; }
+
+  function row(m) {
+    var open = S.open === m.id, isPay = m.type === 'payment';
+    var title = isPay ? (m.item || 'পেমেন্ট') : (m.subject || 'কোয়েরি');
+    var preview = isPay ? ('৳' + bn(m.amount || '') + ' · TrxID ' + (m.trx || '') + ' · ' + (m.method || '')) : (m.message || '');
+    var ph = phoneLink(m.phone);
+    var waText = encodeURIComponent('আসসালামু আলাইকুম ' + (m.name || '') + ', English Doctor থেকে বলছি। ' + (isPay ? 'আপনার পেমেন্ট (' + (m.trx || '') + ') পেয়েছি।' : 'আপনার "' + title + '" বিষয়ে বার্তা পেয়েছি।'));
+    var rows = [['ধরন', TYPE[m.type] || m.type], ['নাম', m.name], ['ফোন', m.phone], ['ইমেইল', m.email]];
+    if (isPay) rows = rows.concat([['কী কিনেছেন', m.item], ['টাকা', m.amount ? '৳' + bn(m.amount) : ''], ['TrxID', m.trx], ['মাধ্যম', m.method]]);
+    else rows.push(['বিষয়', m.subject]);
+    rows.push(['সময়', when(m.created)]);
+    var dl = rows.filter(function (r) { return r[1]; }).map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('');
+    return '<article class="msg ' + (m.read ? '' : 'unread ') + (isPay ? 'payment ' : '') + (open ? 'open' : '') + '" data-id="' + m.id + '">' +
+      '<div class="head" data-act="toggle"><div class="av">' + esc((m.name || '?').trim().charAt(0).toUpperCase()) + '</div>' +
+      '<div class="hd"><b>' + (m.read ? '' : '<span class="dot"></span>') + esc(m.name || 'নাম নেই') + ' · ' + esc(title) + '</b><span>' + esc(preview) + '</span>' +
+      '<span><i class="chip type">' + (TYPE[m.type] || '') + '</i> <i class="chip st-' + (m.status || 'new') + '">' + (STATUS[m.status] || 'নতুন') + '</i></span></div>' +
+      '<div class="meta">' + when(m.created) + '</div></div>' +
+      '<div class="body"><dl class="grid">' + dl + '</dl>' + (m.message ? '<div class="text">' + esc(m.message) + '</div>' : '') +
+      '<div class="acts">' + (ph ? '<a class="btn btn--wa btn--sm" target="_blank" rel="noopener" href="https://wa.me/' + ph + '?text=' + waText + '">WhatsApp</a><a class="btn btn--o btn--sm" href="tel:+' + ph + '">📞 কল</a>' : '') +
+      (m.email ? '<a class="btn btn--o btn--sm" href="mailto:' + esc(m.email) + '?subject=' + encodeURIComponent('Re: ' + title) + '">✉️ ইমেইল</a>' : '') +
+      '<select data-act="status">' + Object.keys(STATUS).map(function (k) { return '<option value="' + k + '"' + ((m.status || 'new') === k ? ' selected' : '') + '>' + STATUS[k] + '</option>'; }).join('') + '</select>' +
+      '<button class="btn btn--o btn--sm" data-act="unread">' + (m.read ? 'অপঠিত করুন' : 'পঠিত করুন') + '</button>' +
+      '<button class="btn btn--del btn--sm" data-act="del">মুছুন</button></div>' +
+      '<textarea class="note" data-act="note" placeholder="নিজের নোট (যেমন: বৃহস্পতিবার কল করতে হবে)">' + esc(m.note || '') + '</textarea></div></article>';
+  }
+
+  function render() {
+    var list = filtered();
+    var tabs = [['all', 'সব', S.docs.length], ['unread', 'অপঠিত', count(function (m) { return !m.read; })], ['enquiry', 'কোয়েরি', count(function (m) { return m.type === 'enquiry'; })], ['payment', 'পেমেন্ট', count(function (m) { return m.type === 'payment'; })]]
+      .concat(Object.keys(STATUS).map(function (k) { return [k, STATUS[k], count(function (m) { return (m.status || 'new') === k; })]; }));
+    var unread = count(function (m) { return !m.read; });
+    document.title = (unread ? '(' + unread + ') ' : '') + 'ইনবক্স · English Doctor BD';
+    app.innerHTML =
+      '<div class="stats"><div><b>' + bn(S.docs.length) + '</b><span>মোট বার্তা</span></div><div><b>' + bn(unread) + '</b><span>অপঠিত</span></div>' +
+      '<div><b>' + bn(count(function (m) { return m.type === 'enquiry'; })) + '</b><span>কোয়েরি</span></div><div><b>' + bn(count(function (m) { return m.type === 'payment'; })) + '</b><span>পেমেন্ট</span></div></div>' +
+      '<div class="bar"><input id="q" type="search" placeholder="নাম, ফোন, ইমেইল, TrxID বা লেখা দিয়ে খুঁজুন" value="' + esc(S.q) + '">' +
+      '<button class="btn btn--o btn--sm" id="csv">⬇ Excel/CSV</button>' + (unread ? '<button class="btn btn--o btn--sm" id="allread">সব পঠিত করুন</button>' : '') + '</div>' +
+      '<div class="tabs">' + tabs.map(function (t) { return '<button class="tab' + (S.tab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '">' + t[1] + (t[2] ? '<i>' + bn(t[2]) + '</i>' : '') + '</button>'; }).join('') + '</div>' +
+      '<div class="list">' + (list.length ? list.map(row).join('') : '<div class="card empty">এখানে কোনো বার্তা নেই।</div>') + '</div>' +
+      (S.docs.length >= S.limit ? '<p class="center" style="margin-top:14px"><button class="btn btn--b" id="more">আরও পুরোনো বার্তা দেখুন</button></p>' : '');
+    var q = $('#q'); q.oninput = function () { S.q = q.value; var pos = q.selectionStart; render(); var n = $('#q'); n.focus(); n.setSelectionRange(pos, pos); };
+    $('#csv').onclick = csv;
+    if ($('#allread')) $('#allread').onclick = function () { var b = db.batch(); S.docs.filter(function (m) { return !m.read; }).slice(0, 400).forEach(function (m) { b.update(db.doc('enquiries/' + m.id), { read: true }); }); b.commit().then(function () { toast('সব পঠিত'); }); };
+    if ($('#more')) $('#more').onclick = function () { S.limit += 100; if (S.unsub) S.unsub(); listen(); };
+  }
+
+  app.addEventListener('click', function (e) {
+    var tab = e.target.closest('[data-tab]'); if (tab) { S.tab = tab.dataset.tab; render(); return; }
+    var el = e.target.closest('[data-act]'); if (!el) return;
+    var card = el.closest('.msg'); if (!card) return;
+    var id = card.dataset.id, m = S.docs.filter(function (x) { return x.id === id; })[0], ref = db.doc('enquiries/' + id);
+    var act = el.dataset.act;
+    if (act === 'toggle') { S.open = S.open === id ? null : id; if (S.open && m && !m.read) ref.update({ read: true }); render(); }
+    else if (act === 'unread') { ref.update({ read: !m.read }); }
+    else if (act === 'del') {
+      if (el.dataset.sure !== '1') { el.dataset.sure = '1'; el.textContent = 'নিশ্চিত? আবার চাপুন'; return; }
+      ref.delete().then(function () { toast('মুছে ফেলা হয়েছে'); });
+    }
+  });
+  app.addEventListener('change', function (e) {
+    var el = e.target; if (el.dataset.act !== 'status') return;
+    var id = el.closest('.msg').dataset.id;
+    db.doc('enquiries/' + id).update({ status: el.value, read: true }).then(function () { toast('স্ট্যাটাস হালনাগাদ হয়েছে'); });
+  });
+  var noteT = null;
+  app.addEventListener('input', function (e) {
+    var el = e.target; if (el.dataset.act !== 'note') return;
+    var id = el.closest('.msg').dataset.id; clearTimeout(noteT);
+    noteT = setTimeout(function () { db.doc('enquiries/' + id).update({ note: el.value.slice(0, 1000) }).then(function () { toast('নোট সংরক্ষিত'); }); }, 900);
+  });
+
+  function csv() {
+    var cols = ['created', 'type', 'status', 'name', 'phone', 'email', 'subject', 'message', 'item', 'amount', 'trx', 'method', 'note'];
+    var lines = [cols.join(',')].concat(filtered().map(function (m) {
+      return cols.map(function (c) { var v = c === 'created' ? (m.created && m.created.toDate ? m.created.toDate().toISOString() : '') : (m[c] == null ? '' : m[c]); return '"' + String(v).replace(/"/g, '""') + '"'; }).join(',');
+    }));
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'english-doctor-inbox-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click();
+  }
+})();
+</script>
+</body>
+</html>

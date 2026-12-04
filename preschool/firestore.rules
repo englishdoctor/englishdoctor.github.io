@@ -25,6 +25,9 @@ rules_version = '2';
 //   ps_enrollments/{email}     : buyers of the full book app, keyed by lower-case Gmail.
 //   ps_content/{doc}           : the key for the whole book. Enrolled buyers only.
 //   ps_users/{uid}             : each child's progress, under the parent's login.
+// Website inbox
+//   enquiries/{id}             : contact and payment messages from englishdoctor.github.io. Anyone may create
+//                                (checked shape, sizes, server time); only admins read, update or delete.
 // English for Junior Jewels (Book 1) / Shining Jewels (Book 2)
 //   jj_enrollments/{email}, sj_enrollments/{email} : buyers of the full book app, keyed by lower-case Gmail.
 //   jj_content/{doc},       sj_content/{doc}       : the key for the whole book. Enrolled buyers only.
@@ -184,6 +187,19 @@ service cloud.firestore {
     match /sj_users/{uid} {
       allow read, write: if signedIn() && request.auth.uid == uid;
       allow read: if isAdmin();
+    }
+  
+    // ---- Website inbox (englishdoctor.github.io → /inbox/) ----
+    function shortStr(k, n) { return !(k in request.resource.data) || (request.resource.data[k] is string && request.resource.data[k].size() <= n); }
+    match /enquiries/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['type','name','phone','email','subject','message','item','amount','trx','method','page','created','read','status'])
+        && request.resource.data.type in ['enquiry', 'payment']
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 300
+        && shortStr('phone', 300) && shortStr('email', 300) && shortStr('subject', 300) && shortStr('message', 3000)
+        && shortStr('item', 300) && shortStr('amount', 300) && shortStr('trx', 300) && shortStr('method', 300) && shortStr('page', 300)
+        && request.resource.data.created == request.time
+        && request.resource.data.read == false && request.resource.data.status == 'new';
+      allow read, update, delete: if isAdmin();
     }
   }
 }
