@@ -48,11 +48,9 @@ async function checkAccess() {
   CLOUD.status = "checking"; cloudChanged();
   const email = (u.email || "").toLowerCase();
   try {
-    const [admin, enr] = await Promise.all([
-      CLOUD.db.doc(`admins/${email}`).get().then((d) => d.exists).catch(() => false),
-      CLOUD.db.doc(`${PFX()}_enrollments/${email}`).get(),
-    ]);
+    const admin = await CLOUD.db.doc(`admins/${email}`).get().then((d) => d.exists).catch(() => false);
     CLOUD.admin = admin;
+    const enr = await CLOUD.db.doc(`${PFX()}_enrollments/${email}`).get();
     const e = enr.exists ? enr.data() : null;
     const exp = e && e.expires ? e.expires.toMillis() : null;
     const live = !!(e && e.active && (!exp || exp > Date.now()));
@@ -146,6 +144,7 @@ function adminGate(title) {
   if (["loading", "checking"].includes(CLOUD.status)) return wrap('<p class="bn">যাচাই করা হচ্ছে…</p>');
   if (CLOUD.status === "off" || CLOUD.status === "offline") return wrap('<p class="bn">ইন্টারনেট সংযোগ দিয়ে খুলুন।</p>');
   if (!CLOUD.user) return wrap(`<p class="bn">অ্যাডমিন Gmail দিয়ে লগইন করুন।</p>${googleBtn("Google দিয়ে লগইন")}`);
+  if (CLOUD.status === "error") return wrap(`<p class="bn">Firebase-এ সমস্যা হয়েছে: <b>${esc(CLOUD.error)}</b></p><p class="bn small">এটি <code>permission-denied</code> হলে Firebase Console → Firestore Database → Rules-এ <code>firestore.rules</code> ফাইলটি Publish করা আছে কিনা দেখুন।</p><button class="btn ghost" data-act="recheck">🔄 আবার চেষ্টা করুন</button>`);
   if (!CLOUD.admin) return wrap(`<p class="bn">এই পাতা শুধু অ্যাডমিনের জন্য। আপনি লগইন করেছেন <b>${esc(CLOUD.user.email)}</b> দিয়ে।</p><button class="btn ghost" data-act="signout">অন্য অ্যাকাউন্টে লগইন</button>`);
   return null;
 }
@@ -157,7 +156,7 @@ function adRow(id, e) {
 function viewAdmin() {
   const g = adminGate("অ্যাডমিন প্যানেল"); if (g) { APP.innerHTML = g; return; }
   APP.innerHTML = `<div class="topbar"><a href="#/" class="back">←</a><b>অ্যাডমিন · ${esc(BOOK.title)}</b></div><div class="wrap">
-  <div class="card">${CLOUD.keySet ? '<div class="box green bn">তালাবদ্ধ অংশ চালু আছে। কাউকে ভর্তি করলেই তার জন্য পুরো বই খুলে যাবে।</div>' : '<div class="box" style="background:#FFE8E4;border:2px solid #F0645A" class="bn">এখনো চালু হয়নি। Claude-এর দেওয়া একবারের "চালু করার লিংক"টি এই ব্রাউজারে খুলুন।</div>'}</div>
+  <div class="card">${CLOUD.keySet ? '<div class="box green bn">তালাবদ্ধ অংশ চালু আছে। কাউকে ভর্তি করলেই তার জন্য পুরো বই খুলে যাবে।</div>' : '<div class="box bn" style="background:#FFE8E4;border:2px solid #F0645A">এখনো চালু হয়নি। একবারের "চালু করার লিংক"টি এই ব্রাউজারে খুলুন।</div>'}</div>
   <form class="card" id="adAdd" autocomplete="off"><h3><span class="ic">➕</span>নতুন ক্রেতা ভর্তি</h3>
    <label class="bn small">ক্রেতার Gmail (যেটা দিয়ে অ্যাপে লগইন করবেন)</label><input id="adEmail" class="inp" type="email" required placeholder="student@gmail.com" inputmode="email">
    <div class="grid2"><div><label class="bn small">নাম</label><input id="adName" class="inp"></div><div><label class="bn small">ফোন (ঐচ্ছিক)</label><input id="adPhone" class="inp" inputmode="tel"></div></div>

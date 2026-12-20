@@ -480,7 +480,7 @@ function setupInstall() {
 let CACHE = "jewels";
 (async function boot() {
   BOOK = await (await fetch("data/index.json")).json();
-  CACHE = BOOK.id + "-v2";
+  CACHE = BOOK.id + "-v3";
   document.documentElement.dataset.book = BOOK.id;
   await bootUnlock();
   cloudInit();

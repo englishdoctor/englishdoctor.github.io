@@ -1,4 +1,4 @@
-const CACHE = "junior-jewels-v2";
+const CACHE = "junior-jewels-v3";
 const SHELL = ["./", "index.html", "app.css", "app.js", "manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "data/index.json", "cloud.js", "firebase-config.js", "locked.enc.json", "fonts/HindSiliguri-Regular.ttf", "fonts/HindSiliguri-SemiBold.ttf", "fonts/NotoNaskhArabic.ttf", "fonts/HindSiliguri-Bold.ttf", "fonts/BalooDa2.ttf", "fonts/Baloo2.ttf"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("junior-jewels-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
