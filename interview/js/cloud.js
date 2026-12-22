@@ -20,13 +20,22 @@ const b64bytes = (s) => {
 };
 
 let encCache = null;
-const lockedFile = () => (encCache ??= fetch('locked.enc.json').then((r) => { if (!r.ok) throw new Error('locked.enc.json'); return r.json(); }));
+const lockedFile = (fresh = false) => {
+  if (fresh) encCache = null;
+  return (encCache ??= fetch(fresh ? `locked.enc.json?t=${Date.now()}` : 'locked.enc.json', fresh ? { cache: 'no-store' } : undefined)
+    .then((r) => { if (!r.ok) throw new Error('locked.enc.json'); return r.json(); }));
+};
 
-async function decrypt(k) {
-  const enc = await lockedFile();
+async function decrypt(k, fresh = false) {
+  const enc = await lockedFile(fresh);
   const key = await crypto.subtle.importKey('raw', b64bytes(k), 'AES-GCM', false, ['decrypt']);
-  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64bytes(enc.iv) }, key, b64bytes(enc.ct));
-  return { full: JSON.parse(new TextDecoder().decode(pt)), kid: enc.kid };
+  try {
+    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64bytes(enc.iv) }, key, b64bytes(enc.ct));
+    return { full: JSON.parse(new TextDecoder().decode(pt)), kid: enc.kid };
+  } catch (e) {
+    if (!fresh && e?.name === 'OperationError') return decrypt(k, true);
+    throw e;
+  }
 }
 
 function readCache() { try { return JSON.parse(localStorage.getItem(KEY_CACHE) || 'null'); } catch { return null; } }
@@ -148,7 +157,7 @@ export async function signOut() {
 
 /** The admin opens #/setup/<key> once: the key is checked against locked.enc.json, then stored. */
 export async function storeKey(k) {
-  const { full, kid } = await decrypt(k);
+  const { full, kid } = await decrypt(k, true);
   await CLOUD.db.doc('iv_content/key').set({
     k, kid, by: CLOUD.user.email, set: firebase.firestore.FieldValue.serverTimestamp(),
   });

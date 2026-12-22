@@ -1,6 +1,6 @@
 // Offline support: every file of the app is cached on install, then served from the cache.
 // tools/build.py fills in VERSION and FILES.
-const VERSION = "dff45b49a63d";
+const VERSION = "573626cd060f";
 const CACHE = `interview-${VERSION}`;
 const FILES = [
  "./",
@@ -44,6 +44,18 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  const path = new URL(req.url).pathname;
+  const fresh = /\/(index\.html|locked\.enc\.json)?$/.test(path) || path.endsWith('/');
+  if (fresh) {
+    e.respondWith(fetch(req).then((res) => {
+      if (res.ok && res.type === 'basic') {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(req, copy));
+      }
+      return res;
+    }).catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || (req.mode === 'navigate' ? caches.match('./index.html') : Response.error()))));
+    return;
+  }
   e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => {
     if (hit) return hit;
     return fetch(req).then((res) => {
