@@ -585,6 +585,7 @@ a.wallet.is-picked{box-shadow:0 0 0 4px var(--w)}
 .kapp--pte{--k:#5b3cc4;--k2:#2e1a7a;--kl:#ece7fb}
 .kapp--nut{--k:#d9480f;--k2:#8a2c06;--kl:#ffeadf}
 .kapp--iv{--k:#0f766e;--k2:#0b4d48;--kl:#e1f3f1}
+.kapp--ai{--k:#163963;--k2:#09192d;--kl:#eef3f9}
 .pay{margin-top:0}
 /* book cover on the back phone of the Learning Apps cards */
 .kphone--cover img{object-fit:contain;object-position:center;background:var(--k2)}
