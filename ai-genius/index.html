@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light" data-font="md">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AI GENIUS · English Doctor — ফ্রি ইন্টারঅ্যাক্টিভ AI শেখার অ্যাপ</title>
+  <meta name="description" content="৭–২০ বছর বয়সী বাংলাদেশি শিক্ষার্থীদের জন্য সম্পূর্ণ ফ্রি, ইন্টারঅ্যাক্টিভ ও অফলাইন-উপযোগী ৪০ সপ্তাহের AI শেখার প্রগ্রেসিভ ওয়েব অ্যাপ। পাঠ, শব্দকোষ ফ্ল্যাশকার্ড, প্রম্পট ল্যাব, বয়সভিত্তিক কাজ ও MCQ কুইজ।">
+  <meta name="theme-color" content="#0F2744">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AI GENIUS">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI GENIUS · English Doctor">
+  <meta property="og:description" content="সম্পূর্ণ ফ্রি ৪০ সপ্তাহের ইন্টারঅ্যাক্টিভ AI শেখার ওয়েব অ্যাপ (বয়স ৭–২০)। কোনো লগইন বা পেমেন্ট নেই।">
+  <meta property="og:image" content="img/cover.jpg">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop / Tablet Sidebar Navigation -->
+    <aside class="sidebar" aria-label="প্রধান নেভিগেশন">
+      <a class="brand" href="#/home">
+        <img src="icons/icon-192.png" alt="AI GENIUS লোগো" width="40" height="40">
+        <div>
+          <strong>AI GENIUS</strong>
+          <span>by English Doctor · ফ্রি</span>
+        </div>
+      </a>
+
+      <nav class="side-nav" id="sideNav">
+        <a href="#/home" data-route="home" class="nav-link"><span class="nav-ico" aria-hidden="true">⌂</span><span>হোম</span></a>
+        <a href="#/lessons" data-route="lessons" class="nav-link"><span class="nav-ico" aria-hidden="true">▤</span><span>৪০ সপ্তাহের পাঠ</span></a>
+        <a href="#/glossary" data-route="glossary" class="nav-link"><span class="nav-ico" aria-hidden="true">Aa</span><span>শব্দকোষ ল্যাব</span></a>
+        <a href="#/quiz" data-route="quiz" class="nav-link"><span class="nav-ico" aria-hidden="true">✓</span><span>কুইজ প্র্যাকটিস</span></a>
+        <a href="#/prompts" data-route="prompts" class="nav-link"><span class="nav-ico" aria-hidden="true">⌘</span><span>প্রম্পট ল্যাব</span></a>
+        <div class="nav-sep"></div>
+        <a href="#/safety" data-route="safety" class="nav-link"><span class="nav-ico" aria-hidden="true">◈</span><span>নিরাপদ AI নিয়ম</span></a>
+        <a href="#/portfolio" data-route="portfolio" class="nav-link"><span class="nav-ico" aria-hidden="true">★</span><span>আমার পোর্টফোলিও</span></a>
+        <a href="#/certificate" data-route="certificate" class="nav-link"><span class="nav-ico" aria-hidden="true">✦</span><span>সমাপনী সনদপত্র</span></a>
+        <a href="#/settings" data-route="settings" class="nav-link"><span class="nav-ico" aria-hidden="true">⚙</span><span>সেটিংস ও তথ্য</span></a>
+      </nav>
+
+      <div class="side-progress" id="sideProgress">
+        <div class="sp-row"><span>অগ্রগতি</span><strong id="sidePct">০%</strong></div>
+        <div class="bar-track"><div class="bar-fill" id="sideBar"></div></div>
+        <div class="sp-meta"><span id="sideWeeks">০/৪০ সপ্তাহ</span> · <span id="sideWords">০ শব্দ</span></div>
+      </div>
+
+      <button type="button" class="install-btn hidden" id="sideInstallBtn">অ্যাপ ইনস্টল করো</button>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-col">
+      <!-- Compact Sticky Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn back-btn hidden" id="backBtn" aria-label="পেছনে যাও">←</button>
+          <a class="mobile-brand" href="#/home" id="mobileBrand">
+            <img src="icons/icon-192.png" alt="AI GENIUS" width="30" height="30">
+            <span>AI GENIUS</span>
+          </a>
+          <span class="top-title" id="topTitle"></span>
+        </div>
+        <div class="topbar-right">
+          <div class="font-switch" role="group" aria-label="ফন্ট সাইজ">
+            <button type="button" data-font-btn="sm" title="ছোট ফন্ট">A-</button>
+            <button type="button" data-font-btn="md" title="স্বাভাবিক ফন্ট">A</button>
+            <button type="button" data-font-btn="lg" title="বড় ফন্ট">A+</button>
+          </div>
+          <button type="button" class="icon-btn" id="themeToggle" aria-label="থিম পরিবর্তন" title="থিম পরিবর্তন">◐</button>
+        </div>
+      </header>
+
+      <!-- Scrollable Route Content -->
+      <main id="appView" class="app-view" tabindex="-1">
+        <div class="loading-state">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>AI GENIUS লোড হচ্ছে...</p>
+        </div>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="মোবাইল নেভিগেশন">
+      <a href="#/home" data-route="home" class="bnav-link"><span class="bnav-ico" aria-hidden="true">⌂</span><span>হোম</span></a>
+      <a href="#/lessons" data-route="lessons" class="bnav-link"><span class="bnav-ico" aria-hidden="true">▤</span><span>পাঠ</span></a>
+      <a href="#/glossary" data-route="glossary" class="bnav-link"><span class="bnav-ico" aria-hidden="true">Aa</span><span>শব্দকোষ</span></a>
+      <a href="#/quiz" data-route="quiz" class="bnav-link"><span class="bnav-ico" aria-hidden="true">✓</span><span>কুইজ</span></a>
+      <a href="#/more" data-route="more" class="bnav-link"><span class="bnav-ico" aria-hidden="true">≡</span><span>আরও</span></a>
+    </nav>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- iOS Install Guide Modal -->
+  <div id="iosModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="iosModalTitle">
+    <div class="modal-card">
+      <h2 id="iosModalTitle">iPhone / iPad-এ অ্যাপ ইনস্টল</h2>
+      <ol class="ios-steps">
+        <li>Safari ব্রাউজারের নিচে বা উপরে থাকা <strong>Share (↑)</strong> আইকনে ট্যাপ করো।</li>
+        <li>তালিকা থেকে <strong>“Add to Home Screen”</strong> বেছে নাও।</li>
+        <li>উপরে ডান পাশে <strong>Add</strong> চাপলেই অ্যাপটি হোম স্ক্রিনে চলে আসবে—ইন্টারনেট ছাড়াই চলবে!</li>
+      </ol>
+      <button type="button" class="btn btn-primary btn-block" id="iosModalClose">বুঝেছি</button>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
